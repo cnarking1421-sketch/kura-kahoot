@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#381272">
+<title>KuraKahoot!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kahoot.css?v=1">
+<style>html,body{margin:0;height:100%;background:#381272}#kok{min-height:100%;display:flex}#kok>div{flex:1}
+.giris{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:#fff;font-family:Outfit,sans-serif}
+.giris input{width:min(340px,90vw);height:64px;border:0;border-radius:14px;text-align:center;font:900 30px Outfit,sans-serif;letter-spacing:6px}
+.giris p{color:#e9d5ff;font-weight:700;max-width:420px}</style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="kahoot-cfg.js?v=1"></script><script src="kahoot-data.js?v=1"></script><script src="kahoot.js?v=1"></script>
+</head><body><div id="kok"></div>
+<script>
+(function(){
+  const kok=document.getElementById('kok'),q=new URLSearchParams(location.search),el=document.createElement('div');kok.appendChild(el);
+  const qr=t=>{const g=qrcode(0,'M');g.addData(t);g.make();return g.createSvgTag({cellSize:8,margin:2,scalable:true})};
+  if(q.get('r')){KuraKahoot.oyuncu(el,q.get('r').replace(/\D/g,'').slice(0,6));return}
+  if(q.get('host')){KuraKahoot.host(el,{qr,konfeti:()=>{}});return}
+  el.className='kk-oyuncu';el.innerHTML=`<div class="giris"><div class="kk-logo">Kura<b>Kahoot!</b></div><p>Tahtadaki oyun kodunu yaz ya da karekodu okut.</p><input id="kod" inputmode="numeric" maxlength="6" placeholder="123456"><button class="kk-b yesil buyuk" id="git">Katıl</button><p style="opacity:.8;font-size:14px;margin-top:30px">Oyunu sen mi kuracaksın?</p><button class="kk-b" id="kur">Oyun kur (kurucu)</button></div>`;
+  const git=()=>{const k=el.querySelector('#kod').value.replace(/\D/g,'');if(k.length===6)location.search='?r='+k};
+  el.querySelector('#git').onclick=git;el.querySelector('#kod').onkeydown=e=>{if(e.key==='Enter')git()};el.querySelector('#kur').onclick=()=>location.search='?host=1';
+})();
+</script></body></html>
