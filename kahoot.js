@@ -118,6 +118,8 @@
       async function bitir(){clearTimeout(tm2);faz='son';await FB.upd(ODA(kod)+'/h',{faz:'son'}).catch(()=>{});ciz();[0,.15,.3,.45].forEach((d,i)=>T([523,659,784,1047][i],.3,'triangle',.07,d));try{opts.konfeti&&opts.konfeti()}catch(e){}}
       function kapat(sil){clearInterval(tm);clearInterval(nabT);clearTimeout(tm2);if(kes){kes();kes=null}if(sil&&kod)FB.del(ODA(kod)).catch(()=>{});kod='';oda=null}
       el.__kkKapat=()=>kapat(true);
+      /* sayfa/program kapanırken oda silinir (telefonlar "Oyun kapandı" görür) */
+      addEventListener('pagehide',()=>{if(kod&&FB.tok){try{fetch(CFG().db+'/'+ODA(kod)+'.json?auth='+FB.tok,{method:'DELETE',keepalive:true})}catch(e){}}});
       basla();return{kapat:()=>kapat(true),get durum(){return{faz,kod,qi,oda}}};
     }
 
