@@ -52,7 +52,7 @@
 
     /* =================================================================== KURUCU (HOST) */
     function host(el,opts){
-      opts=opts||{};let ad='',kod='',oda=null,kes=null,kat=null,sorular=[],ayar={n:10,sure:20,oto:true},qi=-1,faz='kat',tm=0,tm2=0,bas=0,sinirT=0;
+      opts=opts||{};let nabT=0,ad='',kod='',oda=null,kes=null,kat=null,sorular=[],ayar={n:10,sure:20,oto:true},qi=-1,faz='kat',tm=0,tm2=0,bas=0,sinirT=0;
       const site=CFG().site||'';
       el.classList.add('kk-host');
       const bekle=m=>{el.innerHTML=`<div class="kk-orta"><div class="kk-spin"></div><p>${esc(m)}</p></div>`};
@@ -71,7 +71,7 @@
           sorular=karistir(L).slice(0,ayar.n).map(q=>{const o=karistir([0,1,2,3]);return{t:q[0],o:o.map(i=>q[1+i]),d:o.indexOf(0),img:q[5]||''}});odaKur()}}
       async function odaKur(){bekle('Oda kuruluyor…');for(let k=0;k<6;k++){kod=String(100000+Math.floor(Math.random()*900000));try{const v=await FB.get(ODA(kod)+'/hostUid');if(v==null)break}catch(e){}}
         try{await FB.set(ODA(kod),{hostUid:FB.uid,hostAd:ad,ts:FB.sv,kat:{ad:kat.ad,renk:kat.renk||'#7c3aed'},n:sorular.length,h:{faz:'lobi'}})}catch(e){cevrimdisi('Oda kurulamadı: '+(e.message||e));return}
-        faz='lobi';if(kes)kes();kes=FB.dinle(ODA(kod),v=>{oda=v||{};ciz()});lobi(true)}
+        faz='lobi';if(kes)kes();kes=FB.dinle(ODA(kod),v=>{oda=v||{};ciz()});clearInterval(nabT);nabT=setInterval(()=>{if(kod)FB.upd(ODA(kod)+'/h',{nab:FB.sv}).catch(()=>{})},10000);lobi(true)}
       const kisiler=()=>Object.entries((oda&&oda.players)||{}).map(([u,p])=>({u,ad:p.ad,t:p.t||0})).sort((a,b)=>a.t-b.t);
       let qrSvg='';
       async function lobi(ilk){if(ilk)qrSvg=await qrHtml(opts,site+'?r='+kod);ciz()}
@@ -116,22 +116,25 @@
       async function tablo(){clearTimeout(tm2);faz='tablo';await FB.upd(ODA(kod)+'/h',{faz:'tablo'}).catch(()=>{});ciz();
         if(ayar.oto&&qi<sorular.length-1){tm2=setTimeout(()=>{if(faz==='tablo'&&qi<sorular.length-1)soruAc(qi+1)},7000)}}
       async function bitir(){clearTimeout(tm2);faz='son';await FB.upd(ODA(kod)+'/h',{faz:'son'}).catch(()=>{});ciz();[0,.15,.3,.45].forEach((d,i)=>T([523,659,784,1047][i],.3,'triangle',.07,d));try{opts.konfeti&&opts.konfeti()}catch(e){}}
-      function kapat(sil){clearInterval(tm);clearTimeout(tm2);if(kes){kes();kes=null}if(sil&&kod)FB.del(ODA(kod)).catch(()=>{});kod='';oda=null}
+      function kapat(sil){clearInterval(tm);clearInterval(nabT);clearTimeout(tm2);if(kes){kes();kes=null}if(sil&&kod)FB.del(ODA(kod)).catch(()=>{});kod='';oda=null}
       el.__kkKapat=()=>kapat(true);
       basla();return{kapat:()=>kapat(true),get durum(){return{faz,kod,qi,oda}}};
     }
 
     /* =================================================================== OYUNCU */
     function oyuncu(el,kod,opts){
-      opts=opts||{};let ad='',oda=null,kes=null,mg=null,ekran='',cevaplandi={},sonQi=-1,saat=0;
+      opts=opts||{};let ad='',oda=null,kes=null,mg=null,ekran='',cevaplandi={},sonQi=-1,saat=0,sonNab=null,nabGor=Date.now();
       el.classList.add('kk-oyuncu');
       const me=()=>FB.uid;
+      /* kurucu nabzı 35 sn gelmezse uyarı (tahtadaki program kapandıysa) */
+      setInterval(()=>{if(!oda||el.querySelector('.kk-kop'))return;if(Date.now()-nabGor>35000){const d=document.createElement('div');d.className='kk-kop';d.textContent='Kurucuya ulaşılamıyor… Tahtadaki program kapanmış olabilir. Bekleniyor.';el.appendChild(d)}},5000);
       async function basla(){el.innerHTML=`<div class="kk-orta"><div class="kk-spin"></div><p>Bağlanıyor…</p></div>`;
         try{await FB.giris()}catch(e){el.innerHTML=`<div class="kk-orta"><h2>Bağlanılamadı</h2><p>${esc(e.message||e)}</p><button class="kk-b" onclick="location.reload()">Tekrar dene</button></div>`;return}
         let var_=null;try{var_=await FB.get(ODA(kod)+'/hostUid')}catch(e){}
         if(!var_){el.innerHTML=`<div class="kk-orta"><div class="kk-logo">Kura<b>Kahoot!</b></div><h2>Oyun bulunamadı</h2><p>Kod: ${esc(kod)} — Oyun kapanmış olabilir. Tahtadaki karekodu yeniden okut.</p></div>`;return}
         adSor(el,'Oyuna katıl','Oyun kodu <b>'+esc(kod)+'</b>',async v=>{ad=v;try{await FB.set(ODA(kod)+'/players/'+me(),{ad,t:FB.sv})}catch(e){alert('Katılamadın: '+(e.message||e));return}
           kes=FB.dinle(ODA(kod),(v2,hata)=>{oda=v2;if(!v2||hata){el.innerHTML=`<div class="kk-orta"><div class="kk-logo">Kura<b>Kahoot!</b></div><h2>Oyun kapandı</h2><p>Kurucu oyunu bitirdi. Katıldığın için teşekkürler!</p></div>`;if(kes)kes();return}
+            const nb=v2.h&&v2.h.nab;if(nb!==sonNab){sonNab=nb;nabGor=Date.now();const u=el.querySelector('.kk-kop');if(u)u.remove()}
             if(!v2.players||!v2.players[me()]){el.innerHTML=`<div class="kk-orta"><h2>Oyundan çıkarıldın</h2></div>`;if(kes)kes();return}ciz()})},opts)}
       const kisiler=()=>Object.entries((oda&&oda.players)||{}).map(([u,p])=>({u,ad:p.ad,t:p.t||0})).sort((a,b)=>a.t-b.t);
       function ciz(){const h=(oda&&oda.h)||{faz:'lobi'},sk=((oda&&oda.skor)||{})[me()]||{p:0,s:0};
