@@ -179,7 +179,8 @@
       function xEnIyi(b){const bos=[...b].map((c,j)=>c==='.'?j:-1).filter(j=>j>=0);for(const t of ['O','X'])for(const j of bos){const n=b.slice(0,j)+t+b.slice(j+1);if(xKaz(n)===t)return j}if(b[4]==='.')return 4;return Math.random()<.5?bos[Math.floor(Math.random()*bos.length)]:null}
       function xoxHtml(b,sirada,son,rakip,g){const ben=g?(g.a===me()?'X':'O'):'X';return `<div class="kk-mg"><h3>XOX · ${esc(rakip)}</h3><p>${son?(son==='B'?'Berabere!':son===ben?'Kazandın! 🎉':'Kaybettin'):sirada?'Sıra sende ('+ben+')':'Rakip düşünüyor…'}</p><div class="kk-xox">${[...b].map((c,i)=>`<button data-m="xh" data-i="${i}" class="${c==='X'?'x':c==='O'?'o':''}">${c==='.'?'':c}</button>`).join('')}</div><div class="kk-mgb">${!g?'<button class="kk-b" data-m="xyeni">Yeniden</button>':''}<button class="kk-b" data-m="cik">Çık</button></div></div>`}
       /* satranç (programın kurallarıyla aynı) */
-          const ND=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
+          const KD=[[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+    const ND=[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]];
     const RD=[[-1,0],[1,0],[0,-1],[0,1]],BD=[[-1,-1],[-1,1],[1,-1],[1,1]];
     const VAL={Q:9,R:5,B:3,N:3,P:1};
     const inb=(r,c)=>r>=0&&r<8&&c>=0&&c<8;
