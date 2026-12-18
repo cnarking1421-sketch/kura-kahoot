@@ -1,23 +1,61 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#381272">
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0f172a"><meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="KuraKahoot">
 <title>KuraKahoot!</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="kahoot.css?v=4">
-<style>html,body{margin:0;height:100%;background:#381272}#kok{min-height:100%;display:flex}#kok>div{flex:1}
-.giris{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;color:#fff;font-family:Outfit,sans-serif}
-.giris input{width:min(340px,90vw);height:64px;border:0;border-radius:14px;text-align:center;font:900 30px Outfit,sans-serif;letter-spacing:6px}
-.giris p{color:#e9d5ff;font-weight:700;max-width:420px}</style>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='42' height='42' rx='12' fill='url(%23g)'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='15' cy='15' r='3.8'/%3E%3Ccircle cx='33' cy='15' r='3.8'/%3E%3Ccircle cx='24' cy='24' r='3.8'/%3E%3Ccircle cx='15' cy='33' r='3.8'/%3E%3Ccircle cx='33' cy='33' r='3.8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kahoot.css?v=5">
+<style>
+html,body{margin:0;height:100%;background:#0f172a;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+#kok{min-height:100vh;min-height:100dvh;display:flex}#kok>div{flex:1}
+.giris{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 18px calc(28px + env(safe-area-inset-bottom));text-align:center}
+.giris .kk-logo{font-size:clamp(38px,11vw,56px);animation:kkPop .5s cubic-bezier(.2,.9,.3,1.5)}
+.giris .alt{margin:-4px 0 8px;color:#cbd5e1;font-size:18px;font-weight:700}
+.giris .kk-kart{width:min(440px,100%);padding:20px;display:flex;flex-direction:column;gap:12px;animation:kkYuk .4s both}
+.tus{display:flex;align-items:center;gap:14px;width:100%;min-height:92px;padding:14px 18px;border-radius:22px;border:1px solid rgba(255,255,255,.2);color:#fff;text-align:left;cursor:pointer;box-shadow:0 6px 0 rgba(2,6,23,.55),inset 0 1px 0 rgba(255,255,255,.25);font-family:inherit;transition:transform .1s}
+.tus:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(2,6,23,.55)}
+.tus svg{width:52px;height:52px;padding:10px;border-radius:16px;background:rgba(255,255,255,.2);flex:none}
+.tus b{display:block;font-size:26px;font-weight:900;line-height:1.1}.tus span{display:block;font-size:15px;font-weight:700;opacity:.9;margin-top:2px}
+.tus.katil{background:linear-gradient(135deg,#6366f1,#8b5cf6 55%,#d946ef)}.tus.kur{background:linear-gradient(135deg,#0ea5e9,#0d9488)}
+.kodw{display:flex;flex-direction:column;gap:12px}
+.kodw input{width:100%;height:84px;border-radius:20px;border:2px solid rgba(165,180,252,.35);background:rgba(2,6,23,.55);color:#fff;text-align:center;font-family:inherit;font-size:44px;font-weight:900;letter-spacing:10px;outline:none;padding:0 0 0 10px}
+.kodw input::placeholder{color:#475569;letter-spacing:10px}.kodw input:focus{border-color:#a5b4fc;box-shadow:0 0 0 5px rgba(99,102,241,.3)}
+.kodw h2{margin:0;font-size:26px;font-weight:900}.kodw p{margin:0;color:#cbd5e1;font-weight:700}
+.dip{color:#64748b;font-size:13px;font-weight:700}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script src="kahoot-cfg.js?v=4"></script><script src="kahoot-data.js?v=4"></script><script src="kahoot.js?v=4"></script>
+<script src="kahoot-cfg.js?v=5"></script><script src="kahoot-data.js?v=5"></script><script src="kahoot-data2.js?v=5"></script><script src="kahoot.js?v=5"></script>
 </head><body><div id="kok"></div>
 <script>
 (function(){
-  const kok=document.getElementById('kok'),q=new URLSearchParams(location.search),el=document.createElement('div');kok.appendChild(el);
+  const kok=document.getElementById('kok'),q=new URLSearchParams(location.search);
+  const ZAR='<svg class="kk-zar" viewBox="0 0 48 48"><defs><linearGradient id="kkZg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="12" fill="url(#kkZg2)"/><rect x="3" y="3" width="42" height="21" rx="12" fill="#fff" opacity=".13"/><g fill="#fff"><circle cx="15" cy="15" r="3.8"/><circle cx="33" cy="15" r="3.8"/><circle cx="24" cy="24" r="3.8"/><circle cx="15" cy="33" r="3.8"/><circle cx="33" cy="33" r="3.8"/></g></svg>';
+  const LOGO='<div class="kk-logo">'+ZAR+'<span>Kura<b>Kahoot!</b></span></div>';
   const qr=t=>{const g=qrcode(0,'M');g.addData(t);g.make();return g.createSvgTag({cellSize:8,margin:2,scalable:true})};
-  if(q.get('r')){KuraKahoot.oyuncu(el,q.get('r').replace(/\D/g,'').slice(0,6));return}
-  if(q.get('host')){KuraKahoot.host(el,{qr,konfeti:()=>{}});return}
-  el.className='kk-oyuncu';el.innerHTML=`<div class="giris"><div class="kk-logo">Kura<b>Kahoot!</b></div><p>Tahtadaki oyun kodunu yaz ya da karekodu okut.</p><input id="kod" inputmode="numeric" maxlength="6" placeholder="123456"><button class="kk-b yesil buyuk" id="git">Katıl</button><p style="opacity:.8;font-size:14px;margin-top:30px">Oyunu sen mi kuracaksın?</p><button class="kk-b" id="kur">Oyun kur (kurucu)</button></div>`;
-  const git=()=>{const k=el.querySelector('#kod').value.replace(/\D/g,'');if(k.length===6)location.search='?r='+k};
-  el.querySelector('#git').onclick=git;el.querySelector('#kod').onkeydown=e=>{if(e.key==='Enter')git()};el.querySelector('#kur').onclick=()=>location.search='?host=1';
+  /* telefonda ilk dokunuşta tam ekran (Android; iPhone'da tarayıcı izin vermez, sayfa yine ekranı doldurur) */
+  const tamEkran=()=>{try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&matchMedia('(pointer:coarse)').matches)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}};
+  document.addEventListener('pointerup',tamEkran,{passive:true});
+  const yeni=()=>{kok.innerHTML='';const el=document.createElement('div');kok.appendChild(el);return el};
+  const ana=()=>{history.replaceState(null,'',location.pathname);giris()};
+  function giris(){const el=yeni();el.className='kk-oyuncu';
+    el.innerHTML=`<div class="giris">${LOGO}<p class="alt">Sınıfça bilgi yarışması</p><div class="kk-kart">
+      <button class="tus katil" id="katil"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><div><b>Odaya Katıl</b><span>Tahtadaki oyun kodunu yaz</span></div></button>
+      <button class="tus kur" id="kur"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><div><b>Oda Kur</b><span>Oyunu sen yönet (öğretmen / yetkili)</span></div></button>
+      </div><div class="dip">Kura Merkezi · KuraKahoot</div></div>`;
+    el.querySelector('#katil').onclick=kodSor;el.querySelector('#kur').onclick=kur}
+  function kodSor(){const el=yeni();el.className='kk-oyuncu';
+    el.innerHTML=`<div class="giris">${LOGO}<div class="kk-kart kodw"><h2>Odaya katıl</h2><p>Tahtadaki 6 haneli oyun kodunu yaz.</p>
+      <input id="kod" inputmode="numeric" pattern="[0-9]*" maxlength="7" placeholder="000000" autocomplete="off" enterkeyhint="go">
+      <div class="kk-err" id="err"></div><button class="kk-b ana buyuk genis" id="git">Katıl</button><button class="kk-b ince" id="geri">← Geri</button></div></div>`;
+    const inp=el.querySelector('#kod');inp.oninput=()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,6);el.querySelector('#err').textContent=''};
+    const git=()=>{const k=inp.value.replace(/\D/g,'');if(k.length!==6){el.querySelector('#err').textContent='Kod 6 haneli olmalı.';return}history.replaceState(null,'','?r='+k);katil(k)};
+    el.querySelector('#git').onclick=git;inp.onkeydown=e=>{if(e.key==='Enter')git()};el.querySelector('#geri').onclick=giris;setTimeout(()=>inp.focus(),150)}
+  function katil(k){KuraKahoot.oyuncu(yeni(),k,{anaSayfa:ana})}
+  function kur(){history.replaceState(null,'','?host=1');KuraKahoot.host(yeni(),{qr,telefon:true,anaSayfa:ana,konfeti:()=>{}})}
+  const r=(q.get('r')||'').replace(/\D/g,'').slice(0,6);
+  if(r.length===6)katil(r);else if(q.get('host'))kur();else giris();
 })();
 </script></body></html>
