@@ -59,6 +59,14 @@
         ac();return()=>{kapali=true;if(es)es.close()}},
       sv:{'.sv':'timestamp'}};
     const ODA=k=>'kk/rooms/'+k;
+    /* 11.5: oda ömrü + arşiv (kk/gecmis/<gid>; yalnız yönetici okur). Boş oda 3 dk sonra kapanır;
+       kurucusu 3 dk sessiz oda (program aniden kapandıysa) herhangi bir oyuncu tarafından kapatılabilir (kural: h.nab < now-180000). */
+    const BOS_MS=+(typeof window!=='undefined'&&window.__kkBosMs)||180000;/* test: window.__kkBosMs */
+    const ozet=o=>{const P=(o&&o.players)||{},S=(o&&o.skor)||{},r={};for(const u in P){const x=S[u]||{};r[u]={ad:String(P[u].ad||'?').slice(0,18),p:x.p||0,dg:x.dg||0,qn:x.qn||0,bit:x.bit?1:0}}return r};
+    async function eskiOdayiKapat(kod,o,sebep){try{const gid=o.gid||(kod+'_'+(typeof o.ts==='number'?o.ts:Date.now()));
+        const kayit={kod,hostAd:String(o.hostAd||'?'),kat:(o.kat&&o.kat.ad)||'',n:o.n||0,mod:o.mod||'birlikte',kuruldu:typeof o.ts==='number'?o.ts:0,son:(o.h&&o.h.nab)||0,oyun:(o.h&&o.h.no)||1,oyuncular:ozet(o),kapandi:FB.sv,sebep};
+        try{await FB.set('kk/gecmis/'+gid,kayit)}catch(e){await FB.set('kk/gecmis/'+gid+'/kapandi',FB.sv).catch(()=>{});await FB.set('kk/gecmis/'+gid+'/sebep',sebep).catch(()=>{})}
+        await FB.del(ODA(kod)).catch(()=>{})}catch(e){}}
     const dizi=v=>Array.isArray(v)?v:v&&typeof v==='object'?Object.keys(v).sort((a,b)=>a-b).map(k=>v[k]):[];
 
     /* ---------------- ortak parçalar ---------------- */
@@ -80,7 +88,7 @@
     function host(el,opts){
       opts=opts||{};let nabT=0,ad='',kod='',oda=null,kes=null,kat=null,sorular=[],qi=-1,faz='kat',tm=0,tm2=0,bas=0,no=0,grupSec='Tümü',tik=0,basT=0,bitT=0;
       const ayar={n:30,sure:20,oto:true,mod:'kendi'};
-      let SK={},islendi=new Set(),sonAt={},rows={},lider=null,canliRO=null;
+      let SK={},islendi=new Set(),sonAt={},rows={},lider=null,canliRO=null,gid='',sonHareket=Date.now(),sonGor={},imza='',bosT=0;
       const site=CFG().site||'';
       el.classList.add('kk-host');if(opts.telefon){el.classList.add('kk-tel');uyanik.ist=1;uyanik()}
       const bekle=m=>{el.innerHTML=`<div class="kk-orta">${LOGO()}<div class="kk-spin"></div><p>${esc(m)}</p></div>`};
@@ -127,13 +135,31 @@
         const gor=new Set();sorular=L.filter(q=>{const ky=q[0]+'|'+(q[5]||'');if(gor.has(ky))return false;gor.add(ky);return true}).slice(0,ayar.n).map(q=>{const o=karistir([0,1,2,3]);return{t:q[0],o:o.map(i=>String(q[1+i])),d:o.indexOf(0),img:q[5]||''}})}
       const odaVeri=()=>{const v={kat:{ad:kat.ad,renk:kat.renk||'#7c3aed'},n:sorular.length,mod:ayar.mod,sure:ayar.sure};v.Q=ayar.mod==='kendi'?sorular.map(q=>({t:q.t,o:q.o,img:q.img||''})):null;return v};
       async function odaKur(){bekle('Oda kuruluyor…');for(let k=0;k<6;k++){kod=String(100000+Math.floor(Math.random()*900000));try{const v=await FB.get(ODA(kod)+'/hostUid');if(v==null)break}catch(e){}}
-        no=1;const v=Object.assign({hostUid:FB.uid,hostAd:ad,ts:FB.sv,h:{faz:'lobi',no}},odaVeri());if(!v.Q)delete v.Q;
+        no=1;gid=kod+'_'+Date.now();const v=Object.assign({hostUid:FB.uid,hostAd:ad,ts:FB.sv,gid,h:{faz:'lobi',no,nab:FB.sv}},odaVeri());if(!v.Q)delete v.Q;
         try{await FB.set(ODA(kod),v)}catch(e){const k=kod;kod='';cevrimdisi('Oda kurulamadı ('+k+'): '+(e.message||e));return}
-        faz='lobi';if(kes)kes();kes=FB.dinle(ODA(kod),v2=>{oda=v2||{};if(faz==='oyun'&&ayar.mod==='kendi')isle();ciz()});clearInterval(nabT);nabT=setInterval(()=>{if(kod)FB.upd(ODA(kod)+'/h',{nab:FB.sv}).catch(()=>{})},10000);lobi(true)}
+        FB.set('kk/gecmis/'+gid,{kod,hostUid:FB.uid,hostAd:ad,kat:kat.ad,n:sorular.length,mod:ayar.mod,sure:ayar.sure,kuruldu:FB.sv,son:FB.sv,oyun:1,durum:'acik'}).catch(()=>{});
+        sonHareket=Date.now();sonGor={};imza='';clearInterval(bosT);bosT=setInterval(bosDenetle,5000);
+        faz='lobi';if(kes)kes();kes=FB.dinle(ODA(kod),v2=>{oda=v2||{};hareketBak();if(faz==='oyun'&&ayar.mod==='kendi')isle();ciz()});clearInterval(nabT);nabT=setInterval(()=>{if(kod)FB.upd(ODA(kod)+'/h',{nab:FB.sv}).catch(()=>{})},10000);lobi(true)}
       /* aynı odada yeni oyun: oyuncular kalır */
       async function odaYenile(){bekle('Yeni oyun hazırlanıyor…');no++;const v=odaVeri();
         try{await FB.upd(ODA(kod),Object.assign(v,{skor:null,cvp:null,h:{faz:'lobi',no,nab:FB.sv}}))}catch(e){kapat(true);odaKur();return}
-        SK={};islendi=new Set();sonAt={};rows={};faz='lobi';lobi(false)}
+        SK={};islendi=new Set();sonAt={};rows={};faz='lobi';sonHareket=Date.now();arsivle({oyun:no,kat:kat.ad,n:sorular.length,mod:ayar.mod});lobi(false)}
+      /* ---------- 11.5: arşiv + boş oda denetimi ---------- */
+      function arsivle(ek){if(!gid)return Promise.resolve();return FB.upd('kk/gecmis/'+gid,Object.assign({hostAd:ad,oyun:no,oyuncular:ozet(oda),son:FB.sv},ek||{})).catch(()=>{})}
+      function hareketBak(){if(!oda)return;const P=oda.players||{},t=Date.now();
+        for(const u in P){const g=P[u].g||P[u].t||0;if(!sonGor[u]||sonGor[u].g!==g)sonGor[u]={g,t}}
+        for(const u in sonGor)if(!P[u])delete sonGor[u];
+        const im=Object.keys(P).sort().join(',')+'|'+Object.keys(oda.cvp||{}).map(k=>k+':'+Object.keys(oda.cvp[k]).length).join(',')+'|'+JSON.stringify(oda.mg||{}).length;
+        if(im!==imza){imza=im;sonHareket=t}}
+      const varOlan=()=>Object.values(sonGor).filter(x=>Date.now()-x.t<75000).length;
+      el.addEventListener('pointerdown',()=>{sonHareket=Date.now();const b=el.querySelector('.kk-bos');if(b)b.remove()},true);
+      function bosDenetle(){if(!kod||!el.isConnected){clearInterval(bosT);return}if(faz==='geri')return;
+        const bos=varOlan()===0,gec=Date.now()-sonHareket;let b=el.querySelector('.kk-bos');
+        if(!bos||gec<BOS_MS-30000){if(b)b.remove();return}
+        if(gec>=BOS_MS){const k=kod;kapat(true,'3 dakika boş kaldı');el.innerHTML=`<div class="kk-orta">${LOGO()}<h2>Oda kapandı</h2><p>${k} kodlu oda 3 dakikadır boş olduğu için kapatıldı.</p><button class="kk-b yesil buyuk" id="kkYeniOda">Yeni oda kur</button></div>`;el.querySelector('#kkYeniOda').onclick=()=>kategoriler();return}
+        if(!b){b=document.createElement('div');b.className='kk-bos';el.appendChild(b)}
+        b.innerHTML=`<span>Odada kimse yok. <b>${Math.ceil((BOS_MS-gec)/1000)} sn</b> sonra oda kapanacak.</span><button class="kk-b mini" data-x="aciktut">Açık tut</button>`;
+        b.querySelector('[data-x=aciktut]').onclick=()=>{sonHareket=Date.now();b.remove()}}
       const kisiler=()=>Object.entries((oda&&oda.players)||{}).map(([u,p])=>({u,ad:p.ad,t:p.t||0})).sort((a,b)=>a.t-b.t);
       let qrSvg='';
       async function lobi(ilk){if(ilk||!qrSvg)qrSvg=await qrHtml(opts,site+'?r='+kod);ciz()}
@@ -228,7 +254,9 @@
       async function bitir(){if(faz==='son')return;clearTimeout(tm2);clearTimeout(bitT);clearInterval(tik);faz='son';
         if(ayar.mod==='kendi'){isle();const up={};for(const u in SK)up['skor/'+u]=JSON.parse(JSON.stringify(SK[u]));up['h/faz']='son';await FB.upd(ODA(kod),up).catch(()=>{});if(oda)oda.skor=JSON.parse(JSON.stringify(SK))}
         else await FB.upd(ODA(kod)+'/h',{faz:'son'}).catch(()=>{});
-        try{canliRO&&canliRO.disconnect()}catch(e){}ciz();[0,.15,.3,.45].forEach((d,i)=>T([523,659,784,1047][i],.3,'triangle',.07,d));try{opts.konfeti&&opts.konfeti()}catch(e){}}
+        try{canliRO&&canliRO.disconnect()}catch(e){}ciz();[0,.15,.3,.45].forEach((d,i)=>T([523,659,784,1047][i],.3,'triangle',.07,d));try{opts.konfeti&&opts.konfeti()}catch(e){}
+        sonHareket=Date.now();try{const S=sira(ayar.mod==='kendi'?SK:(oda&&oda.skor)),A=Object.fromEntries(kisiler().map(p=>[p.u,p.ad]));
+          FB.upd('kk/gecmis/'+gid+'/oyunlar/'+no,{kat:kat.ad,n:sorular.length,mod:ayar.mod,bitis:FB.sv,oyuncu:S.length,sonuc:S.slice(0,40).map(s=>({ad:String(A[s.u]||'?'),p:s.p,dg:s.dg}))}).catch(()=>{});arsivle()}catch(e){}}
       function sonCiz(){const S=sira(ayar.mod==='kendi'?SK:(oda&&oda.skor)),A=Object.fromEntries(kisiler().map(p=>[p.u,p.ad])),P3=[S[1],S[0],S[2]],n=sorular.length;
         const seri=S.slice().sort((a,b)=>b.eniyi-a.eniyi)[0],topDg=S.reduce((a,s)=>a+s.dg,0),topQn=S.reduce((a,s)=>a+(ayar.mod==='kendi'?s.qn:n),0);
         el.innerHTML=`<div class="kk-son"><h1>${IC.kupa}<span>Kazananlar</span></h1><div class="kk-podyum">${P3.map((s,i)=>s?`<div class="kk-pd p${[2,1,3][i]}"><b>${esc(A[s.u]||'?')}</b><span>${s.p} puan · ${s.dg}/${n} doğru</span><i>${[2,1,3][i]}</i></div>`:'<div class="kk-pd bos"></div>').join('')}</div>
@@ -237,10 +265,12 @@
           <div class="kk-alt orta"><button class="kk-b yesil buyuk" data-x="tekrar"><span>Aynı oyuncularla yeni oyun</span>${IC.ok}</button><button class="kk-b" data-x="yeni">Yeni oda</button><button class="kk-b kirmizi" data-x="kapat">Odayı kapat</button></div></div>`;
         el.querySelector('[data-x=tekrar]').onclick=()=>kategoriler();
         el.querySelector('[data-x=yeni]').onclick=()=>{kapat(true);kategoriler()};el.querySelector('[data-x=kapat]').onclick=()=>{kapat(true);basla()}}
-      function kapat(sil){clearInterval(tm);clearInterval(nabT);clearTimeout(tm2);clearInterval(tik);clearTimeout(bitT);try{canliRO&&canliRO.disconnect()}catch(e){}if(kes){kes();kes=null}if(sil&&kod)FB.del(ODA(kod)).catch(()=>{});kod='';oda=null;qrSvg=''}
+      function kapat(sil,sebep){clearInterval(tm);clearInterval(nabT);clearTimeout(tm2);clearInterval(tik);clearTimeout(bitT);clearInterval(bosT);try{canliRO&&canliRO.disconnect()}catch(e){}if(kes){kes();kes=null}
+        if(sil&&kod){const k=kod;arsivle({kapandi:FB.sv,sebep:sebep||'kurucu kapattı',durum:'kapandi'}).then(()=>FB.del(ODA(k)).catch(()=>{}))}
+        const b=el.querySelector('.kk-bos');if(b)b.remove();kod='';oda=null;qrSvg='';gid=''}
       el.__kkKapat=()=>kapat(true);
       /* sayfa/program kapanırken oda silinir (telefonlar "Oyun kapandı" görür) */
-      addEventListener('pagehide',()=>{if(kod&&FB.tok){try{fetch(CFG().db+'/'+ODA(kod)+'.json?auth='+FB.tok,{method:'DELETE',keepalive:true})}catch(e){}}});
+      addEventListener('pagehide',()=>{if(kod&&FB.tok){try{if(gid)fetch(CFG().db+'/kk/gecmis/'+gid+'.json?auth='+FB.tok,{method:'PATCH',keepalive:true,body:JSON.stringify({kapandi:{'.sv':'timestamp'},sebep:'program kapandı',durum:'kapandi',oyuncular:ozet(oda)})});fetch(CFG().db+'/'+ODA(kod)+'.json?auth='+FB.tok,{method:'DELETE',keepalive:true})}catch(e){}}});
       basla();return{kapat:()=>kapat(true),get durum(){return{faz,kod,qi,oda,ayar,SK,sorular}}};
     }
 
@@ -251,19 +281,25 @@
       const me=()=>FB.uid;
       const kapanis=(baslik,metin)=>{temizle();el.innerHTML=`<div class="kk-orta">${LOGO()}<h2>${baslik}</h2><p>${metin}</p>${opts.anaSayfa?`<button class="kk-b ana buyuk" id="kkAna">Ana sayfa</button>`:''}</div>`;const b=el.querySelector('#kkAna');if(b)b.onclick=opts.anaSayfa};
       /* kurucu nabzı 35 sn gelmezse uyarı (tahtadaki program kapandıysa) */
-      setInterval(()=>{if(!oda||el.querySelector('.kk-kop'))return;if(Date.now()-nabGor>35000){const d=document.createElement('div');d.className='kk-kop';d.textContent='Kurucuya ulaşılamıyor… Tahtadaki program kapanmış olabilir. Bekleniyor.';el.appendChild(d)}},5000);
+      let kapandi=false;
+      setInterval(()=>{if(!oda||kapandi)return;if(Date.now()-nabGor>BOS_MS+5000){kapandi=true;const o=oda;if(kes)kes();eskiOdayiKapat(kod,o,'kurucu ayrıldı');kapanis('Oyun kapandı','Kurucu 3 dakikadır yok; oda kapatıldı. Katıldığın için teşekkürler!');return}
+        if(el.querySelector('.kk-kop'))return;if(Date.now()-nabGor>35000){const d=document.createElement('div');d.className='kk-kop';d.textContent='Kurucuya ulaşılamıyor… Tahtadaki program kapanmış olabilir. Bekleniyor.';el.appendChild(d)}},5000);
       async function basla(){el.innerHTML=`<div class="kk-orta">${LOGO()}<div class="kk-spin"></div><p>Bağlanıyor…</p></div>`;
         try{await FB.giris()}catch(e){el.innerHTML=`<div class="kk-orta">${LOGO()}<h2>Bağlanılamadı</h2><p>${esc(e.message||e)}</p><button class="kk-b ana buyuk" onclick="location.reload()">Tekrar dene</button></div>`;return}
-        let var_=null,ben=null;try{var_=await FB.get(ODA(kod)+'/hostUid');if(var_)ben=await FB.get(ODA(kod)+'/players/'+me())}catch(e){}
+        let var_=null,ben=null,hh=null;try{var_=await FB.get(ODA(kod)+'/hostUid');if(var_){ben=await FB.get(ODA(kod)+'/players/'+me());hh=await FB.get(ODA(kod)+'/h')}}catch(e){}
+        if(var_&&hh&&hh.nab&&Date.now()-hh.nab>BOS_MS+60000){try{const o=await FB.get(ODA(kod));if(o)await eskiOdayiKapat(kod,o,'kurucu ayrıldı')}catch(e){}var_=null}
         if(!var_){kapanis('Oyun bulunamadı',`Kod: <b>${esc(kod)}</b> — Oyun kapanmış ya da kod yanlış olabilir. Tahtadaki kodu kontrol et.`);return}
         if(ben&&ben.ad){ad=ben.ad;katil(true);return}
         adSor(el,'Oyuna katıl','Oyun kodu <b>'+esc(kod)+'</b>',v=>{ad=v;katil(false)},Object.assign({adTus:'Katıl'},opts.anaSayfa?{geri:opts.anaSayfa}:{}))}
       async function katil(geri){if(!geri){try{await FB.set(ODA(kod)+'/players/'+me(),{ad,t:FB.sv})}catch(e){alert('Katılamadın: '+(e.message||e));return}}
         el.innerHTML=`<div class="kk-orta">${LOGO()}<div class="kk-spin"></div><p>Odaya giriliyor…</p></div>`;
+        clearInterval(varT);varT=setInterval(()=>{if(oda&&!kapandi)FB.upd(ODA(kod)+'/players/'+me(),{g:FB.sv}).catch(()=>{})},30000);FB.upd(ODA(kod)+'/players/'+me(),{g:FB.sv}).catch(()=>{});
         kes=FB.dinle(ODA(kod),(v2,hata)=>{oda=v2;if(!v2||hata){kapanis('Oyun kapandı','Kurucu oyunu bitirdi. Katıldığın için teşekkürler!');if(kes)kes();return}
           const nb=v2.h&&v2.h.nab;if(nb!==sonNab){sonNab=nb;nabGor=Date.now();const u=el.querySelector('.kk-kop');if(u)u.remove()}
           if(!v2.players||!v2.players[me()]){kapanis('Oyundan çıkarıldın','Kurucu seni oyundan çıkardı.');if(kes)kes();return}
           const h=v2.h||{};if(h.no!==oyunNo){if(oyunNo!==null)temizle();oyunNo=h.no}ciz()})}
+      let varT=0;
+      addEventListener('pagehide',()=>{const h=(oda&&oda.h)||{};if(!oda||!FB.tok||kapandi)return;if(h.faz==='lobi'||h.faz==='son'){try{fetch(CFG().db+'/'+ODA(kod)+'/players/'+me()+'.json?auth='+FB.tok,{method:'DELETE',keepalive:true})}catch(e){}}});
       function temizle(){if(ps){clearInterval(ps.tm);clearTimeout(ps.gt);clearTimeout(ps.nt)}ps=null;cevaplandi={};ekran='';sonQi=-1;clearInterval(hazirT);hazirT=0}
       const kisiler=()=>Object.entries((oda&&oda.players)||{}).map(([u,p])=>({u,ad:p.ad,t:p.t||0})).sort((a,b)=>a.t-b.t);
       const skorum=()=>((oda&&oda.skor)||{})[me()]||{p:0,s:0,dg:0,qn:0};
@@ -432,14 +468,24 @@
       const yeniSat=()=>({board:initBoard(),turn:'w',cast:{wK:1,wQ:1,bK:1,bQ:1},ep:null,half:0,full:1});
       const satKod=G=>JSON.stringify({b:G.board.map(r=>r.map(p=>p||'--').join('')).join('/'),t:G.turn,c:G.cast,e:G.ep});
       const satAc=s=>{const j=JSON.parse(s);return{board:j.b.split('/').map(r=>r.match(/../g).map(p=>p==='--'?null:p)),turn:j.t,cast:j.c,ep:j.e,half:0,full:1}};
-      const GLF={K:'♚',Q:'♛',R:'♜',B:'♝',N:'♞',P:'♟'};
+      /* 11.5: Kura stili satranç — taşlar kendi SVG'miz (her telefonda aynı görünür), tahta Kura renklerinde */
+      const PZ={P:'<circle cx="22.5" cy="13" r="5.2"/><path d="M17 33.5c0-6 2.3-10.4 5.5-13.2 3.2 2.8 5.5 7.2 5.5 13.2z"/><path d="M11.5 39.5c0-3.6 4.6-6 11-6s11 2.4 11 6z"/>',
+        R:'<path d="M11.5 39.5h22v-3.5h-22z"/><path d="M14 36l1.6-14.5h13.8L31 36z"/><path d="M12 12.5h4.2v3.2h3.4v-3.2h5.8v3.2h3.4v-3.2H33v6.3c0 1.2-1 2.2-2.2 2.2H14.2c-1.2 0-2.2-1-2.2-2.2z"/>',
+        N:'<path d="M13 39.5C12.6 32 17.6 28.6 20 24.4c-3 1.2-5.6 2.8-7.6 4.2-2 1.4-4.4-.6-3.4-2.8l3.8-8c2-4.2 5.2-6.6 8.4-7.4l2.4-3.6 2.4 3.6C31 11.4 33.6 18 33.6 25.6v13.9z"/><circle cx="18.4" cy="16.2" r="1.5" class="g"/>',
+        B:'<circle cx="22.5" cy="7.6" r="2.8"/><path d="M15 30.5c0-8 3.2-14 7.5-19 4.3 5 7.5 11 7.5 19z"/><path d="M14 34.5h17v-3.6H14z"/><path d="M11.5 39.5c0-2.6 4.6-4.4 11-4.4s11 1.8 11 4.4z"/><path d="M22.5 16v8M18.6 20h7.8" class="c"/>',
+        Q:'<circle cx="8.6" cy="13.6" r="2.4"/><circle cx="17.2" cy="10.4" r="2.4"/><circle cx="27.8" cy="10.4" r="2.4"/><circle cx="36.4" cy="13.6" r="2.4"/><circle cx="22.5" cy="8.4" r="2.4"/><path d="M12 35.5 8.8 15.6l7 10.4 1.6-14.2 5.1 13.4 5.1-13.4 1.6 14.2 7-10.4L33 35.5z"/><path d="M11 39.5c0-2.6 5-4.2 11.5-4.2S34 36.9 34 39.5z"/>',
+        K:'<path d="M21 4.5h3v3.6h3.4v3h-3.4V17h-3v-5.9h-3.4v-3H21z"/><path d="M12 35.5c-2.4-5.2-3.4-11 .6-14 4.3-3.2 8.4.4 9.9 4.6 1.5-4.2 5.6-7.8 9.9-4.6 4 3 3 8.8.6 14z"/><path d="M11 39.5c0-2.6 5-4.2 11.5-4.2S34 36.9 34 39.5z"/>'};
+      const taş=p=>`<svg viewBox="0 0 45 45" class="kk-tas ${p[0]}" aria-hidden="true">${PZ[p[1]]}</svg>`;
       function satHtml(g,rakip){const G=satAc(g.st),renk=g.a===me()?'w':'b',sirada=g.sira===me()&&!g.son,flip=renk==='b';let moves=secili?legal(G,secili[0],secili[1]):[];let sq='';
-        for(let vr=0;vr<8;vr++)for(let vc=0;vc<8;vc++){const r=flip?7-vr:vr,c=flip?7-vc:vc,p=G.board[r][c],mv=moves.find(m=>m.tr===r&&m.tc===c);sq+=`<button data-m="sq" data-r="${r}" data-c="${c}" class="${(r+c)%2?'d':'l'}${secili&&secili[0]===r&&secili[1]===c?' sel':''}${mv?(p?' yen':' hm'):''}">${p?`<span class="${p[0]}">${GLF[p[1]]}</span>`:''}</button>`}
-        const chk=inCheck(G);return `<div class="kk-mg"><h3>Satranç <small>· ${esc(rakip)}</small></h3><p>${g.son?esc(g.son):sirada?'Sıra sende ('+(renk==='w'?'beyaz':'siyah')+')'+(chk?' · ŞAH!':''):'Rakip düşünüyor…'+(chk?' · ŞAH!':'')}</p><div class="kk-sat">${sq}</div><div class="kk-mgb"><button class="kk-b" data-m="cik">Çık</button></div></div>`}
+        const chk=inCheck(G),kz=chk?findKing(G.board,G.turn):null,sh=Array.isArray(g.sh)?g.sh:null;
+        for(let vr=0;vr<8;vr++)for(let vc=0;vc<8;vc++){const r=flip?7-vr:vr,c=flip?7-vc:vc,p=G.board[r][c],mv=moves.find(m=>m.tr===r&&m.tc===c),son=sh&&((sh[0]===r&&sh[1]===c)||(sh[2]===r&&sh[3]===c)),sah=kz&&kz[0]===r&&kz[1]===c;
+          sq+=`<button data-m="sq" data-r="${r}" data-c="${c}" class="${(r+c)%2?'d':'l'}${secili&&secili[0]===r&&secili[1]===c?' sel':''}${mv?(p?' yen':' hm'):''}${son?' son':''}${sah?' sah':''}">${vc===0?`<i class="kk-rk">${8-r}</i>`:''}${vr===7?`<i class="kk-fl">${'abcdefgh'[c]}</i>`:''}${p?taş(p):''}</button>`}
+        const durum=g.son?`<p class="kk-mgd kaz">${esc(g.son)}</p>`:`<p class="kk-mgd ${sirada?'':'bek'}">${sirada?'Sıra sende ('+(renk==='w'?'beyaz':'siyah')+')':'Rakip düşünüyor…'}${chk?' <b class="kk-sah">ŞAH!</b>':''}</p>`;
+        return `<div class="kk-mg kk-satw"><h3>${IC.oyun}<span>Satranç</span><small>· ${esc(rakip)}</small></h3>${durum}<div class="kk-sat${flip?' flip':''}">${sq}</div><div class="kk-mgb"><button class="kk-b" data-m="cik">Çık</button></div></div>`}
       function satTik(r,c){const g=oda&&oda.mg&&oda.mg[mgId];if(!g||g.son||g.sira!==me())return;const G=satAc(g.st),renk=g.a===me()?'w':'b';
         if(secili){const m=legal(G,secili[0],secili[1]).find(x=>x.tr===r&&x.tc===c);if(m){if(G.board[m.fr][m.fc][1]==='P'&&(m.tr===0||m.tr===7))m.promo='Q';const ns=apply(G,m);delete ns.captured;const any=allLegal(ns).length>0,chk=inCheck(ns);
             const son=!any?(chk?(renk==='w'?'Beyaz':'Siyah')+' kazandı — ŞAH MAT!':'Pat — berabere'):null;secili=null;T(520,.06,'triangle',.05);
-            FB.upd(ODA(kod)+'/mg/'+mgId,{st:satKod(ns),sira:g.a===me()?g.b:g.a,son,durum:son?'bitti':'oyun'}).catch(()=>{});return}}
+            FB.upd(ODA(kod)+'/mg/'+mgId,{st:satKod(ns),sh:[m.fr,m.fc,m.tr,m.tc],sira:g.a===me()?g.b:g.a,son,durum:son?'bitti':'oyun'}).catch(()=>{});return}}
         const p=G.board[r][c];secili=p&&p[0]===renk?[r,c]:null;mgCiz()}
       basla();return{kapat(){temizle();if(kes)kes()}};
     }

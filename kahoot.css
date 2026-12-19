@@ -238,10 +238,25 @@
 .kk-xox button svg{width:100%;height:100%;fill:none;stroke-width:6;stroke-linecap:round;animation:kkPop .25s cubic-bezier(.2,.9,.3,1.5)}
 .kk-xox .x svg{stroke:#60a5fa;filter:drop-shadow(0 0 8px rgba(96,165,250,.6))}.kk-xox .o svg{stroke:#f472b6;filter:drop-shadow(0 0 8px rgba(244,114,182,.6))}
 .kk-xox .hat{background:rgba(250,204,21,.22);border-color:#facc15}
-.kk-sat{display:grid;grid-template-columns:repeat(8,1fr);width:min(420px,92vw);aspect-ratio:1;margin:0 auto;border:5px solid #3b2412;border-radius:8px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.5)}
-.kk-sat button{border:0;padding:0;display:grid;place-items:center;font-size:min(9vw,44px);line-height:1;position:relative;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans",sans-serif;cursor:pointer}
-.kk-sat .l{background:#f0d9b5}.kk-sat .d{background:#b58863}.kk-sat .sel{box-shadow:inset 0 0 0 4px #22c55e}.kk-sat .hm::after{content:'';position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(0,0,0,.25)}.kk-sat .yen{box-shadow:inset 0 0 0 4px #ef4444}
-.kk-sat span.w{color:#fff;-webkit-text-stroke:1px #1f2937}.kk-sat span.b{color:#111}
+.kk-satw{gap:10px}
+.kk-sat{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:min(440px,calc(100% - 14px));aspect-ratio:1;margin:0 auto;padding:0;border-radius:16px;overflow:hidden;background:#1e1b4b;box-shadow:0 0 0 5px rgba(15,23,42,.9),0 0 0 7px rgba(165,180,252,.35),0 18px 40px rgba(2,6,23,.6)}
+.kk-sat button{position:relative;border:0;padding:0;margin:0;min-width:0;min-height:0;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kk-sat .l{background:linear-gradient(135deg,#eef0ff,#dcdcff)}.kk-sat .d{background:linear-gradient(135deg,#8f82f5,#7465e6)}
+.kk-sat .son.l{background:linear-gradient(135deg,#fef3c7,#fde68a)}.kk-sat .son.d{background:linear-gradient(135deg,#f0c24a,#d9a62a)}
+.kk-sat .sel{box-shadow:inset 0 0 0 4px #facc15}
+.kk-sat .hm::after{content:'';position:absolute;width:30%;height:30%;border-radius:50%;background:rgba(30,27,75,.38)}
+.kk-sat .yen::after{content:'';position:absolute;inset:6%;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(244,63,94,.85)}
+.kk-sat .sah{background:radial-gradient(circle,#fb7185 0,#e11d48 55%,#9f1239 100%)!important}
+.kk-sat .kk-tas{width:86%;height:86%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.35));pointer-events:none;transition:transform .15s}
+.kk-sat .sel .kk-tas{transform:scale(1.1) translateY(-3%)}
+.kk-tas.w{fill:#fff;stroke:#1e1b4b;stroke-width:1.6;stroke-linejoin:round}.kk-tas.w .g{fill:#1e1b4b;stroke:none}.kk-tas.w .c{fill:none;stroke:#1e1b4b}
+.kk-tas.b{fill:#1e1b4b;stroke:#0b0a1f;stroke-width:1.6;stroke-linejoin:round}.kk-tas.b .g{fill:#c7d2fe;stroke:none}.kk-tas.b .c{fill:none;stroke:#c7d2fe}
+.kk-sat i{position:absolute;font-style:normal;font-size:clamp(9px,2.4vw,12px);font-weight:800;line-height:1;pointer-events:none;opacity:.8}
+.kk-sat .kk-rk{left:3px;top:3px}.kk-sat .kk-fl{right:4px;bottom:3px}.kk-sat .l i{color:#6d5fe0}.kk-sat .d i{color:#e9e7ff}
+.kk-mgd.bek{color:#c7d2fe}.kk-sah{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:99px;background:#e11d48;color:#fff;animation:kkVur .6s}
+.kk-mg h3>span{display:inline}
+.kk-bos{position:fixed;left:50%;bottom:22px;z-index:85;display:flex;align-items:center;gap:14px;padding:12px 14px 12px 22px;border-radius:999px;background:rgba(245,158,11,.95);color:#1f2937;font-size:19px;font-weight:800;box-shadow:0 14px 36px rgba(2,6,23,.55);transform:translateX(-50%);animation:kkTst .4s both}
+.kk-bos .kk-b{background:#1e1b4b;border-color:#1e1b4b}
 .kk-davet{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:22px;background:#fff;color:#1e1b4b;font-weight:700;font-size:18px;box-shadow:0 20px 50px rgba(0,0,0,.55);animation:kkYuk .35s both}
 .kk-davet>div:first-child{display:flex;align-items:center;gap:12px}.kk-davet>div:first-child svg{width:36px;height:36px;padding:6px;border-radius:12px;background:var(--kk-acc);color:#fff}
 .kk-davet>div:last-child{display:flex;gap:8px}.kk-davet .kk-b{flex:1}.kk-davet .kk-b:not(.yesil){background:#e2e8f0;color:#1e1b4b;border-color:#cbd5e1}
