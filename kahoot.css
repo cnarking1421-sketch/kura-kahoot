@@ -274,3 +274,11 @@
   .kk-toast{font-size:16px;white-space:nowrap;max-width:94vw}
 }
 @media(max-height:560px) and (orientation:landscape){.kk-pqw{padding:6px 12px 2px}.kk-pq{padding:8px 12px;font-size:20px}.kk-pimg{max-height:18vh}.kk-btn4.tek{grid-template-columns:repeat(2,minmax(0,1fr))}.kk-btn4 button{min-height:44px}}
+
+/* ===== 13.0: resimli sorular (programda ve sitede ortak; '.yb' = tema motoru bu renkleri boyamasın) ===== */
+.krs:not(.yb){display:inline-flex;gap:10px;justify-content:center;align-items:center;background:#fff;color:#1e293b;border-radius:16px;padding:10px 14px;box-shadow:0 10px 26px rgba(2,6,23,.32),inset 0 0 0 2px #e2e8f0;max-width:100%;box-sizing:border-box;min-width:0}
+.krs-s:not(.yb){display:block;width:min(100%,calc(var(--krh,28vh)*var(--o,1.6)));height:auto;flex:0 1 auto;min-width:0}
+.krs-f:not(.yb){display:block;height:var(--krh,28vh);width:auto;max-width:100%;object-fit:cover;border-radius:10px}
+.krs-t:not(.yb){display:block;min-width:0}
+.kk-soru h1:has(>.krs){display:flex;align-items:center;justify-content:center;gap:28px;text-align:left;font-size:clamp(22px,2.5vw,38px);--krh:30vh}.kk-soru h1>.krs:not(.yb){box-shadow:none;flex:0 1 auto}
+.kk-pq:has(>.krs){display:flex;flex-direction:column;align-items:center;gap:10px;--krh:26vh}.kk-pq>.krs:not(.yb){box-shadow:none;padding:4px}

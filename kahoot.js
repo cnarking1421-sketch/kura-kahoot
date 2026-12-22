@@ -12,6 +12,7 @@
   (function(){
     if(window.KuraKahoot)return;
     const CFG=()=>window.__KK_CFG||{};
+    const SR=t=>window.KRES&&KRES.var(t)?KRES.html(t,esc):esc(t); /* 13.0: resimli sorular */
     const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
     const T=(f,d,t,v,w)=>{try{if(window.tone)tone(f,d,t,v,w);else bip(f,d,t,v,w)}catch(e){}};
     let AC=null;function bip(f,d,t,v,w){AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.05;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+(w||0);o.start(s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.stop(s+d+.02)}
@@ -175,11 +176,11 @@
           el.querySelector('.kk-lobi').onclick=e=>{const b=e.target.closest('[data-x]');if(b){if(b.dataset.x==='basla')maca();else ayarlar();return}const o=e.target.closest('.kk-oy');if(o&&confirm(o.textContent+' oyundan çıkarılsın mı?'))FB.del(ODA(kod)+'/players/'+o.dataset.u).catch(()=>{})};return}
         if(faz==='oyun'){canliCiz();return}
         if(faz==='soru'){const q=sorular[qi],n=Object.keys(((oda&&oda.cvp)||{})[qi]||{}).length,P=kisiler().length;const sy=el.querySelector('#kkCs');if(sy&&el.dataset.q==String(qi)){sy.textContent=n;if(n>=P&&P>0)cevapla();return}
-          el.dataset.q=String(qi);el.innerHTML=`<div class="kk-soru"><div class="kk-sh"><span class="kk-pill">${qi+1} / ${sorular.length}</span><b>${esc(kat.ad)}</b><span class="kk-pill">Kod ${kod}</span></div><h1>${esc(q.t)}</h1>
+          el.dataset.q=String(qi);el.innerHTML=`<div class="kk-soru"><div class="kk-sh"><span class="kk-pill">${qi+1} / ${sorular.length}</span><b>${esc(kat.ad)}</b><span class="kk-pill">Kod ${kod}</span></div><h1>${SR(q.t)}</h1>
             <div class="kk-sm">${q.img?`<img src="${esc(q.img)}" alt="">`:''}<div class="kk-sure"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle id="kkHalka" cx="50" cy="50" r="44" style="animation-duration:${ayar.sure}s"/></svg><b id="kkSn">${ayar.sure}</b></div><div class="kk-cs"><b id="kkCs">${n}</b><span>cevap</span></div></div>
             <div class="kk-sik4">${q.o.map((x,i)=>`<div class="kk-sik" style="--c:${RENK[i]}">${SEKIL[i]}<span>${esc(x)}</span></div>`).join('')}</div></div>`;return}
         if(faz==='cevap'){const q=sorular[qi],cv=((oda&&oda.cvp)||{})[qi]||{},sy=[0,0,0,0];Object.values(cv).forEach(c=>{if(c.a>=0&&c.a<4)sy[c.a]++});const m=Math.max(1,...sy);
-          el.innerHTML=`<div class="kk-soru"><div class="kk-sh"><span class="kk-pill">${qi+1} / ${sorular.length}</span><b>${esc(kat.ad)}</b><span class="kk-pill">Kod ${kod}</span></div><h1>${esc(q.t)}</h1>
+          el.innerHTML=`<div class="kk-soru"><div class="kk-sh"><span class="kk-pill">${qi+1} / ${sorular.length}</span><b>${esc(kat.ad)}</b><span class="kk-pill">Kod ${kod}</span></div><h1>${SR(q.t)}</h1>
             <div class="kk-graf">${sy.map((s,i)=>`<div style="--c:${RENK[i]}" class="${i===q.d?'dog':'yan'}"><b>${s}</b><i style="height:${Math.round(s/m*100)}%"></i>${SEKIL[i]}</div>`).join('')}</div>
             <div class="kk-sik4">${q.o.map((x,i)=>`<div class="kk-sik ${i===q.d?'dogru':'soluk'}" style="--c:${RENK[i]}">${SEKIL[i]}<span>${esc(x)}</span>${i===q.d?`<em>${IC.tik}</em>`:''}</div>`).join('')}</div>
             <div class="kk-alt"><button class="kk-b yesil buyuk" data-x="tablo"><span>Sıralama</span>${IC.ok}</button></div></div>`;el.querySelector('[data-x=tablo]').onclick=tablo;return}
@@ -313,7 +314,7 @@
         if(h.faz==='oyun'&&mod==='kendi'){kendiCiz(davet);return}
         if(h.faz==='soru'){mgKapat();if(ekran==='soru'+h.qi)return;ekran='soru'+h.qi;const q=h.q||{};const yapti=cevaplandi[h.qi]!=null;
           el.innerHTML=`<div class="kk-ps">${UST((h.qi+1)+'/'+h.n,sk.p+' puan')}${yapti?`<div class="kk-bek"><div class="kk-spin"></div><h2>Cevabın gönderildi!</h2><p>Diğerleri bekleniyor…</p></div>`:
-            `<div class="kk-pq">${esc(q.t)}</div><div class="kk-sure2"><i style="animation-duration:${h.sure||20}s"></i></div><div class="kk-btn4 ${dizi(q.o).some(x=>String(x).length>15)?'tek':''}">${dizi(q.o).map((x,i)=>`<button data-a="${i}" style="--c:${RENK[i]}">${SEKIL[i]}<span>${esc(x)}</span></button>`).join('')}</div>`}</div>`;
+            `<div class="kk-pq">${SR(q.t)}</div><div class="kk-sure2"><i style="animation-duration:${h.sure||20}s"></i></div><div class="kk-btn4 ${dizi(q.o).some(x=>String(x).length>15)?'tek':''}">${dizi(q.o).map((x,i)=>`<button data-a="${i}" style="--c:${RENK[i]}">${SEKIL[i]}<span>${esc(x)}</span></button>`).join('')}</div>`}</div>`;
           el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=+b.dataset.a;if(cevaplandi[h.qi]!=null)return;cevaplandi[h.qi]=a;T(700,.06,'triangle',.05);titre(25);FB.set(ODA(kod)+'/cvp/'+h.qi+'/'+me(),{a,t:FB.sv}).catch(()=>{});ekran='';ciz()});return}
         if(h.faz==='cevap'||h.faz==='tablo'){const son=sk.son&&sk.son.qi===h.qi?sk.son:null,ok=son&&son.ok,key=h.faz+h.qi+(son?son.pts:'x');if(ekran===key)return;ekran=key;mgKapat();
           if(h.faz==='cevap'&&sonQi!==h.qi){sonQi=h.qi;if(ok){T(784,.2,'triangle',.07);titre(40)}else{T(220,.25,'sawtooth',.05);titre([60,40,60])}}
@@ -339,7 +340,7 @@
       function soruGoster(Q,n){mgKapat();const q=Q[ps.qi]||{t:'?',o:[]},o=dizi(q.o),sure=oda.sure||20,sk=skorum();ps.durum='soru';ps.t0=performance.now();ekran='k'+ps.qi;
         const uzun=o.some(x=>String(x).length>15)||o.join('').length>48;
         el.innerHTML=`<div class="kk-pk">${UST((ps.qi+1)+' / '+n,sk.p+' puan')}<div class="kk-ilerle"><i style="width:${ps.qi/n*100}%"></i></div>
-          <div class="kk-pqw ${q.img?'resimli':''}"><div class="kk-pq">${esc(q.t)}</div>${q.img?`<img class="kk-pimg" src="${esc(q.img)}" alt="">`:''}</div>
+          <div class="kk-pqw ${q.img?'resimli':''}"><div class="kk-pq">${SR(q.t)}</div>${q.img?`<img class="kk-pimg" src="${esc(q.img)}" alt="">`:''}</div>
           <div class="kk-sure3"><div><i id="kkPb" style="animation-duration:${sure}s"></i></div><b id="kkPs">${sure}</b></div>
           <div class="kk-btn4 ${uzun?'tek':''}">${o.map((x,i)=>`<button data-a="${i}" style="--c:${RENK[i]}">${SEKIL[i]}<span>${esc(x)}</span></button>`).join('')}</div><div class="kk-psonuc" id="kkSon"></div></div>`;
         const sonraki=Q[ps.qi+1];if(sonraki&&sonraki.img){const im=new Image();im.src=sonraki.img}
