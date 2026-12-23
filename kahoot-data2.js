@@ -157,6 +157,612 @@
 
     EK('mucit',[['İlk insanlı uçuşun yapıldığı sıcak hava balonunu geliştiren kardeşler kimdir?','Montgolfier Kardeşler','Wright Kardeşler','Grimm Kardeşler','Lumière Kardeşler'],['İlk sinema gösterimini yapan kardeşler kimdir?','Lumière Kardeşler','Wright Kardeşler','Montgolfier Kardeşler','Grimm Kardeşler']]);
 
+    /* ---- p6_ek131.js ---- */
+    /* 13.1 ekleri: soru|DOĞRU|yanlış|yanlış|yanlış */
+    const Z=s=>s.trim().split('\n').map(l=>l.trim().split('|'));
+    EK('uzay',Z(`
+    Mars’ın iki uydusundan biri hangisidir?|Phobos|Titan|Europa|Ganymede
+    Satürn’ün en büyük uydusu hangisidir?|Titan|Phobos|Ay|Triton
+    Güneş Sistemi’nin en büyük uydusu hangisidir?|Ganymede|Ay|Titan|Europa
+    Güneş Sistemi’nin en yüksek dağı Olympus Mons hangi gezegendedir?|Mars|Dünya|Venüs|Merkür
+    Uzaya giden ilk kadın kimdir?|Valentina Tereşkova|Sally Ride|Marie Curie|Amelia Earhart
+    Ay’da yürüyen ikinci insan kimdir?|Buzz Aldrin|Yuri Gagarin|Michael Collins|John Glenn
+    Güneş Sistemi’ne en yakın yıldız hangisidir?|Proxima Centauri|Sirius|Betelgeuse|Vega
+    Gece gökyüzünün en parlak yıldızı hangisidir?|Sirius|Kutup Yıldızı|Vega|Rigel
+    Bize en yakın büyük galaksi hangisidir?|Andromeda|Sombrero|Girdap|Messier 87
+    Işığın bir yılda aldığı yola ne denir?|Işık yılı|Astronomik gün|Parsek saati|Güneş yılı
+    Yıldızların oluştuğu gaz ve toz bulutlarına ne denir?|Bulutsu (nebula)|Asteroit|Krater|Halka
+    Çok güçlü çekimi yüzünden ışığın bile kaçamadığı gök cismi hangisidir?|Kara delik|Kuyruklu yıldız|Gezegen|Uydu
+    Halley Kuyruklu Yıldızı yaklaşık kaç yılda bir görülür?|76|10|25|150
+    2021’de uzaya fırlatılan dev kızılötesi teleskop hangisidir?|James Webb|Hubble|Kepler|Galileo
+    1990’da uzaya gönderilen ünlü teleskop hangisidir?|Hubble|James Webb|Spitzer|Euclid
+    Mars’ta uçan ilk küçük helikopterin adı nedir?|Ingenuity|Curiosity|Voyager|Apollo
+    Dünya’dan en uzağa giden insan yapımı araç hangisidir?|Voyager 1|Apollo 11|Sputnik 1|Curiosity
+    Güneş Sistemi’nde en çok uydusu bilinen gezegen hangisidir?|Satürn|Jüpiter|Dünya|Mars
+    Hiç uydusu olmayan gezegen hangisidir?|Merkür|Mars|Dünya|Neptün
+    Türkiye Uzay Ajansının kısa adı nedir?|TUA|NASA|ESA|TÜBİTAK
+    Avrupa Uzay Ajansının kısa adı nedir?|ESA|NASA|TUA|ISS
+    Güneş’in yapısında en çok bulunan element hangisidir?|Hidrojen|Demir|Oksijen|Karbon
+    Mevsimlerin oluşmasının temel nedeni nedir?|Dünya’nın ekseninin eğik olması|Güneş’in küçülmesi|Ay’ın çekimi|Bulutların artması
+    Ay’ın Dünya’dan hep aynı yüzünün görünmesinin nedeni nedir?|Dönme ve dolanma sürelerinin eşit olması|Ay’ın hiç dönmemesi|Ay’ın çok küçük olması|Dünya’nın durması
+    `));
+    EK('hayvan',Z(`
+    Karada yaşayan en büyük hayvan hangisidir?|Afrika fili|Gergedan|Su aygırı|Zürafa
+    Dünyanın en uzun boylu hayvanı hangisidir?|Zürafa|Fil|Deve|Devekuşu
+    Dünyanın en küçük kuşu hangisidir?|Arı kuşu (sinek kuşu)|Serçe|Kanarya|Saka
+    Dalışta en hızlı kuş hangisidir?|Gökdoğan|Kartal|Güvercin|Leylek
+    Dünyanın en büyük kertenkelesi hangisidir?|Komodo ejderi|İguana|Bukalemun|Gekko
+    Hangi balığın erkeği yavruları karın kesesinde taşır?|Denizatı|Hamsi|Köpek balığı|Levrek
+    Geriye doğru uçabilen kuş hangisidir?|Sinek kuşu|Kartal|Penguen|Baykuş
+    Ahtapotun kaç kalbi vardır?|3|1|2|8
+    Yılanlar dillerini neden dışarı çıkarır?|Koku almak için|Üşüdükleri için|Su içmek için|Dişlerini temizlemek için
+    İneğin yavrusuna ne denir?|Buzağı|Kuzu|Oğlak|Tay
+    Atın yavrusuna ne denir?|Tay|Buzağı|Sıpa|Kuzu
+    Eşeğin yavrusuna ne denir?|Sıpa|Tay|Malak|Oğlak
+    Keçinin yavrusuna ne denir?|Oğlak|Kuzu|Buzağı|Enik
+    Koyunun yavrusuna ne denir?|Kuzu|Oğlak|Tay|Civciv
+    Devenin yavrusuna ne denir?|Köşek|Sıpa|Tay|Malak
+    Van kedisi en çok hangi özelliğiyle ünlüdür?|İki gözünün farklı renkte olabilmesi|Kuyruksuz olması|Çizgili olması|Havlaması
+    Sivas’ın ünlü çoban köpeği hangisidir?|Kangal|Golden|Buldog|Terrier
+    Kelaynak kuşları Türkiye’de en çok nerede yaşar?|Birecik (Şanlıurfa)|Rize|Edirne|Bodrum
+    Caretta caretta nedir?|Deniz kaplumbağası|Fok türü|Yunus türü|Balina türü
+    Akdeniz foku neden korunur?|Nesli tehlike altında olduğu için|Tehlikeli olduğu için|Çok kalabalık olduğu için|Uçabildiği için
+    Arı kovanında yumurtlayan arıya ne denir?|Kraliçe arı|İşçi arı|Erkek arı|Bekçi arı
+    İpek hangi hayvandan elde edilir?|İpek böceği|Arı|Örümcek|Koyun
+    Koalalar en çok hangi ağacın yaprağını yer?|Okaliptüs|Çam|Meşe|Muz
+    Kurtların birlikte yaşadığı gruba ne denir?|Sürü|Koloni|Kovan|Okul
+    Hangi hayvan parmak izine benzer desenli burnuyla tanınabilir?|Köpek|Balık|Yılan|Kurbağa
+    Hangi hayvanın gövdesinde nokta nokta benek vardır?|Leopar|Aslan|Zebra|Ayı
+    Kuzey Kutbu’nda yaşayan hayvan hangisidir?|Kutup ayısı|Penguen|Deve|Kanguru
+    `));
+    EK('vucut',Z(`
+    Kalbimizde kaç odacık vardır?|4|2|3|6
+    Sağlıklı bir insan her iki koluyla toplam kaç parmağa sahiptir?|10|8|12|20
+    Vücudun en sert maddesi hangisidir?|Diş minesi|Kemik|Tırnak|Kıkırdak
+    Besinlerin en çok emildiği organ hangisidir?|İnce bağırsak|Mide|Ağız|Yemek borusu
+    Kalbin bir dakikadaki atış sayısına ne denir?|Nabız|Tansiyon|Soluk|Refleks
+    Sıcak bir cisme değince elimizi hemen çekmemize ne denir?|Refleks|Alışkanlık|Uyku|Sindirim
+    Deriye rengini veren madde hangisidir?|Melanin|Keratin|Kalsiyum|Demir
+    Tırnak ve saçın yapısında bulunan madde hangisidir?|Keratin|Melanin|Şeker|Kalsiyum
+    Kan şekerini düzenleyen hormon hangisidir?|İnsülin|Adrenalin|Büyüme hormonu|Melatonin
+    Heyecanlanınca salgılanan hormon hangisidir?|Adrenalin|İnsülin|Tiroksin|Melatonin
+    Akciğerlerin altında bulunan ve soluk almaya yardım eden kas hangisidir?|Diyafram|Pazı|Baldır|Kalp kası
+    Kulaktaki en küçük kemik hangisidir?|Üzengi|Çekiç|Örs|Köprücük
+    Dengemizi sağlayan yapı hangi organın içindedir?|İç kulak|Burun|Göz|Dil
+    Miyop olan bir kişi neyi net göremez?|Uzağı|Yakını|Renkleri|Işığı
+    D vitamini üretmemize en çok ne yardım eder?|Güneş ışığı|Televizyon|Müzik|Soğuk su
+    Diş çürümesine en çok ne sebep olur?|Şekerli yiyecekler ve fırçalamamak|Su içmek|Peynir yemek|Erken uyumak
+    İnsanın genel vericisi kabul edilen kan grubu hangisidir?|0 Rh negatif|AB Rh pozitif|A Rh pozitif|B Rh pozitif
+    Her gruptan kan alabilen kan grubu hangisidir?|AB Rh pozitif|0 Rh negatif|A Rh negatif|B Rh negatif
+    Çocukların günlük önerilen uyku süresi yaklaşık kaçtır?|9-11 saat|3-4 saat|5-6 saat|15-16 saat
+    Omuz ile dirsek arasındaki kemik hangisidir?|Pazı kemiği|Uyluk kemiği|Kaval kemiği|Kürek kemiği
+    Boynumuzdaki omur sayısı kaçtır?|7|3|12|20
+    `));
+    EK('bilim',Z(`
+    Elektrik akımının birimi nedir?|Amper|Volt|Ohm|Watt
+    Gerilimin birimi nedir?|Volt|Amper|Newton|Joule
+    Enerjinin birimi nedir?|Joule|Metre|Amper|Pascal
+    Basıncın birimi nedir?|Pascal|Volt|Joule|Kilogram
+    Uluslararası birim sisteminde uzunluk birimi nedir?|Metre|Kilogram|Saniye|Litre
+    Açık hava basıncını ölçen araç hangisidir?|Barometre|Termometre|Dinamometre|Voltmetre
+    Depremin büyüklüğünü kaydeden araç hangisidir?|Sismograf|Barometre|Mikroskop|Teleskop
+    Katının sıvı olmadan gaza dönüşmesine ne denir?|Süblimleşme|Erime|Donma|Yoğuşma
+    Kuru buz neyin katı hâlidir?|Karbondioksit|Su|Azot|Oksijen
+    Havada en çok bulunan gaz hangisidir?|Azot|Oksijen|Karbondioksit|Helyum
+    Balonların havada yükselmesini sağlayan hafif gaz hangisidir?|Helyum|Oksijen|Karbondioksit|Azot
+    Bir maddenin suda yüzmesi en çok neyine bağlıdır?|Yoğunluğuna|Rengine|Kokusuna|Fiyatına
+    Fosilleri inceleyen bilim dalı hangisidir?|Paleontoloji|Astronomi|Botanik|Psikoloji
+    Bitkileri inceleyen bilim dalı hangisidir?|Botanik|Zooloji|Jeoloji|Fizik
+    Hayvanları inceleyen bilim dalı hangisidir?|Zooloji|Botanik|Kimya|Coğrafya
+    Yer kabuğunu ve taşları inceleyen bilim dalı hangisidir?|Jeoloji|Biyoloji|Astronomi|Tarih
+    Asitler turnusol kâğıdını hangi renge çevirir?|Kırmızı|Mavi|Yeşil|Sarı
+    Bazlar turnusol kâğıdını hangi renge çevirir?|Mavi|Kırmızı|Turuncu|Siyah
+    Limonun tadının ekşi olmasının nedeni nedir?|Asit içermesi|Tuz içermesi|Yağ içermesi|Demir içermesi
+    Demirin paslanması nasıl bir değişimdir?|Kimyasal|Fiziksel|Geçici|Görünmez
+    Kâğıdın yırtılması nasıl bir değişimdir?|Fiziksel|Kimyasal|Nükleer|Biyolojik
+    Şimşeğin sesini ışığından sonra duymamızın nedeni nedir?|Işığın sesten hızlı olması|Sesin ışıktan hızlı olması|Bulutun uzaklaşması|Rüzgârın esmesi
+    Ana ışık renkleri hangileridir?|Kırmızı, yeşil, mavi|Sarı, mor, siyah|Turuncu, pembe, gri|Beyaz, siyah, kahverengi
+    `));
+    EK('genel',Z(`
+    Olimpiyat Oyunları kaç yılda bir düzenlenir?|4|2|3|10
+    Cumhuriyet Bayramı hangi tarihte kutlanır?|29 Ekim|23 Nisan|19 Mayıs|30 Ağustos
+    Zafer Bayramı hangi tarihte kutlanır?|30 Ağustos|29 Ekim|23 Nisan|18 Mart
+    Atatürk’ü Anma, Gençlik ve Spor Bayramı hangi tarihtedir?|19 Mayıs|23 Nisan|29 Ekim|10 Kasım
+    İstiklal Marşı’nın kabul tarihi hangisidir?|12 Mart 1921|29 Ekim 1923|23 Nisan 1920|10 Kasım 1938
+    Bir düzine kaç tanedir?|12|10|6|20
+    Bir deste kaç tanedir?|10|12|5|20
+    Bir saat kaç saniyedir?|3600|60|360|6000
+    Satranç tahtasında kaç kare vardır?|64|32|100|81
+    Bir zarın karşılıklı iki yüzündeki sayıların toplamı kaçtır?|7|6|8|10
+    Mavi ile sarı karışınca hangi renk oluşur?|Yeşil|Mor|Turuncu|Kahverengi
+    Kırmızı ile sarı karışınca hangi renk oluşur?|Turuncu|Yeşil|Mor|Mavi
+    Kırmızı ile mavi karışınca hangi renk oluşur?|Mor|Yeşil|Turuncu|Sarı
+    Türk alfabesinde kaç harf vardır?|29|26|28|31
+    Türkçede kaç ünlü harf vardır?|8|5|6|21
+    İngiliz alfabesinde kaç harf vardır?|26|29|24|28
+    Hangi gün haftanın ilk iş günüdür?|Pazartesi|Pazar|Cuma|Salı
+    “SOS” işareti ne anlama gelir?|Yardım çağrısı|Yasak bölge|Hoş geldiniz|Satılık
+    Birleşmiş Milletler Çocuklara Yardım Fonunun kısa adı nedir?|UNICEF|NATO|FIFA|NASA
+    Dünya Sağlık Örgütünün kısa adı nedir?|WHO (DSÖ)|UNICEF|FIFA|UNESCO
+    Nobel Edebiyat Ödülü’nü alan Türk yazar kimdir?|Orhan Pamuk|Yaşar Kemal|Aziz Nesin|Sait Faik
+    Beyaz bayrak neyin simgesidir?|Teslim olma ve barış|Zafer|Yarışın bitişi|Tehlike
+    Barışın simgesi olan kuş hangisidir?|Güvercin|Kartal|Karga|Baykuş
+    Damalı bayrak yarışta neyi gösterir?|Yarışın bitişini|Kazayı|Molayı|Yağmuru
+    Dünya Çocuk Hakları Günü hangi tarihtedir?|20 Kasım|23 Nisan|1 Haziran|5 Mayıs
+    Ebemkuşağı neyin diğer adıdır?|Gökkuşağının|Şimşeğin|Samanyolu’nun|Güneş’in
+    `));
+    EK('bilmece',Z(`
+    Altı mermer üstü mermer, içinde bir gelin oynar. Nedir?|Dil|Çeşme|Ayna|Lamba
+    Küçücük fıçıcık, içi dolu turşucuk. Nedir?|Limon|Ceviz|Elma|Kavun
+    Bilmece bildirmece, dil üstünde kaydırmaca. Nedir?|Dondurma|Tuz|Ekmek|Zeytin
+    Kuyruğu var, at değil; kanadı var, kuş değil. Nedir?|Uçak|Kedi|Gemi|Tren
+    Pazardan aldım bir tane, soydum soydum ağladım. Nedir?|Soğan|Muz|Portakal|Patates
+    Uzun ince bir yolum, gece gündüz giderim; suyum tatlı, denize dökülürüm. Nedir?|Nehir|Köprü|Tren|Yılan
+    Ben yürürüm o yürür, ben dururum o durur. Nedir?|Gölge|Rüzgâr|Bulut|Araba
+    Dört ayaklı, tüylü; miyav der, fare kovalar. Nedir?|Kedi|Köpek|Tavşan|Sincap
+    Karnı var kalemle dolu, fermuarı var, okula gider. Nedir?|Kalem kutusu|Çanta askısı|Dolap|Tahta
+    Yazarım yazarım küçülürüm, tıraş oldukça kısalırım. Nedir?|Kurşun kalem|Silgi|Cetvel|Defter
+    Başı var saçı yok, ayağı var parmağı yok; duvara çakılır. Nedir?|Çivi|Kapı|İğne|Ampul
+    Gözü var görmez, iplikle gezer. Nedir?|İğne|Kedi|Fener|Makas
+    Üstü çayır biçilir, altı çeşme içilir. Nedir?|Koyun|Çimen|Havuz|Dere
+    Bacası tüter, düdüğü öter, rayda gider. Nedir?|Tren|Vapur|Fabrika|Otobüs
+    Boynuzu var ama boğa değil, evi sırtında ama kaplumbağa değil. Nedir?|Salyangoz|Geyik|Keçi|Yengeç
+    Kırmızı şapkalı, beyaz benekli; ormanda tek ayak üstünde durur. Nedir?|Mantar|Leylek|Gelincik|Kiraz
+    Ne kadar çok kurutursa o kadar ıslanır. Nedir?|Havlu|Ateş|Sünger taşı|Güneş
+    Adı var kendi yok; uyurken görülür. Nedir?|Rüya|Ay|Gölge|Yıldız
+    Tuşları var kapı açmaz, sesi var konuşmaz. Nedir?|Piyano|Telefon|Anahtar|Radyo
+    Senin olduğu hâlde başkaları senden çok kullanır. Nedir?|Adın|Kalemin|Evin|Saatin
+    Sırtında kambur var, çölde su içmeden gider. Nedir?|Deve|At|Eşek|Fil
+    Sarıdır safran gibi, okunur Kur’an gibi; ya bunu bilmeli ya da bu gece ölmeli. Nedir?|Altın|Limon|Bal|Güneş
+    Kat kat giyinir, yine de üşümez; turşusu yapılır. Nedir?|Lahana|Halı|Yastık|Defter
+    Söyleyince bozulur, susunca durur. Nedir?|Sessizlik|Oyuncak|Cam|Radyo
+    Her yere gider ama köşesinden ayrılmaz. Nedir?|Mektup pulu|Araba|Kuş|Rüzgâr
+    `));
+    EK('teknoloji',Z(`
+    1 megabayt yaklaşık kaç kilobayttır?|1024|10|100|60
+    1 gigabayt yaklaşık kaç megabayttır?|1024|100|10|500
+    Hangisi en büyük veri birimidir?|Terabayt|Gigabayt|Megabayt|Kilobayt
+    “Yazdır” kısayolu hangisidir?|Ctrl + P|Ctrl + Y|Ctrl + B|Ctrl + D
+    “Bul” kısayolu hangisidir?|Ctrl + F|Ctrl + B|Ctrl + G|Ctrl + K
+    Yazıyı kalın yapma kısayolu (İngilizce sürüm) hangisidir?|Ctrl + B|Ctrl + I|Ctrl + U|Ctrl + L
+    Silinen dosyalar önce nereye gider?|Geri Dönüşüm Kutusu|Masaüstü|Belgelerim|İndirilenler
+    Hangisi bir işletim sistemidir?|Linux|Word|Chrome|Instagram
+    Pardus nedir?|Yerli bir işletim sistemi|Bir telefon markası|Bir oyun konsolu|Bir arama motoru
+    Çocukların blok kodlama öğrendiği ünlü program hangisidir?|Scratch|Excel|PowerPoint|Paint
+    Hangisi bir programlama dilidir?|Python|Bluetooth|HDMI|JPEG
+    Hangisi bir resim dosyası uzantısıdır?|.png|.mp3|.docx|.exe
+    Hangisi bir ses dosyası uzantısıdır?|.mp3|.jpg|.txt|.pdf
+    Karekodun İngilizce kısaltması hangisidir?|QR kod|PDF|USB|GIF
+    Bir problemi çözmek için izlenen sıralı adımlara ne denir?|Algoritma|Virüs|Donanım|Piksel
+    Ekrandaki görüntüyü oluşturan en küçük noktaya ne denir?|Piksel|Bayt|Çip|Satır
+    Üç boyutlu nesne basan makineye ne denir?|3B yazıcı|Tarayıcı|Projektör|Hoparlör
+    Bilgisayarın elle dokunulabilen parçalarına ne denir?|Donanım|Yazılım|Dosya|Uygulama
+    Bilgisayarda çalışan programlara ne denir?|Yazılım|Donanım|Kasa|Kablo
+    İki adımlı doğrulama ne işe yarar?|Hesabı daha güvenli yapar|İnterneti hızlandırır|Ekranı büyütür|Pili doldurur
+    Sahte e-postalarla şifre çalmaya ne denir?|Oltalama (phishing)|Yedekleme|Güncelleme|Sıkıştırma
+    Dosyaların bir kopyasını başka yere kaydetmeye ne denir?|Yedekleme|Silme|Çökme|Sansür
+    Türkiye’nin yerli elektrikli otomobil markası hangisidir?|Togg|Tesla|Fiat|Volvo
+    `));
+    EK('yemek',Z(`
+    Cağ kebabı hangi ilimizle ünlüdür?|Erzurum|İzmir|Muğla|Edirne
+    Künefe en çok hangi ilimizle anılır?|Hatay|Rize|Sinop|Bolu
+    Çiğ köfte en çok hangi ilimizle anılır?|Şanlıurfa|Trabzon|Çanakkale|Aydın
+    Mesir macunu hangi ilimizin geleneğidir?|Manisa|Van|Ordu|Kars
+    Etli ekmek hangi ilimizin yemeğidir?|Konya|Giresun|Artvin|İzmir
+    Leblebisiyle ünlü il hangisidir?|Çorum|Rize|Muğla|Hakkâri
+    Pişmaniyesiyle ünlü il hangisidir?|Kocaeli|Antalya|Siirt|Bartın
+    Kaşar peyniri ve gravyeriyle ünlü il hangisidir?|Kars|Mersin|Adana|Aydın
+    Kuymak (mıhlama) hangi bölgenin yemeğidir?|Karadeniz|Akdeniz|Ege|Güneydoğu Anadolu
+    Tarhana neye dönüştürülerek yenir?|Çorbaya|Tatlıya|Salataya|Dondurmaya
+    Aşure yapımında hangisi kullanılır?|Buğday|Et|Balık|Peynir
+    Güllaç en çok hangi ayda yapılır?|Ramazan|Mart|Ağustos|Haziran
+    Maraş dondurmasının kıvamını sağlayan şey nedir?|Salep|Nişastasız su|Un|Maya
+    Turşusu yapılan küçük salatalığa ne denir?|Kornişon|Kabak|Acur suyu|Bamya
+    Humus hangi baklagilden yapılır?|Nohut|Mercimek|Fasulye|Bakla
+    Tahin hangi bitkiden elde edilir?|Susam|Mısır|Ayçiçeği|Buğday
+    Un helvasının ana malzemeleri hangileridir?|Un, yağ ve şeker|Et ve pirinç|Süt ve limon|Yumurta ve domates
+    Hangisi süt ürünü değildir?|Zeytin|Peynir|Kefir|Kaymak
+    Fondü hangi ülkenin yemeğidir?|İsviçre|Japonya|Mısır|Brezilya
+    Fish and chips hangi ülkenin yemeğidir?|İngiltere|İtalya|Çin|Türkiye
+    Waffle en çok hangi ülkeyle anılır?|Belçika|Hindistan|Rusya|Mısır
+    `));
+    EK('turktarih',Z(`
+    Türklere Anadolu’nun kapısını açan savaş hangisidir?|Malazgirt Savaşı|Mohaç Savaşı|Çaldıran Savaşı|Preveze Deniz Savaşı
+    Anadolu’nun Türk yurdu olduğunu kesinleştiren savaş hangisidir?|Miryokefalon Savaşı|Ankara Savaşı|Kosova Savaşı|Varna Savaşı
+    Yıldırım Bayezid ile Timur arasında yapılan savaş hangisidir?|Ankara Savaşı|Mohaç Savaşı|Niğbolu Savaşı|Mercidabık Savaşı
+    Preveze Deniz Savaşı’nı kazanan denizci kimdir?|Barbaros Hayrettin Paşa|Piri Reis|Seydi Ali Reis|Turgut Reis
+    1513 tarihli ünlü dünya haritasını çizen denizci kimdir?|Piri Reis|Barbaros Hayrettin Paşa|Evliya Çelebi|Kâtip Çelebi
+    Seyahatname’nin yazarı kimdir?|Evliya Çelebi|Piri Reis|Kâtip Çelebi|Naima
+    Osmanlı’nın ilk başkenti sayılan şehirlerden biri hangisidir?|Bursa|Ankara|Konya|İzmir
+    İstanbul’dan önce Osmanlı’nın başkenti neresiydi?|Edirne|Konya|Ankara|Sivas
+    Anadolu Hisarı’nı yaptıran padişah kimdir?|Yıldırım Bayezid|Fatih Sultan Mehmet|Yavuz Sultan Selim|II. Murad
+    Rumeli Hisarı’nı yaptıran padişah kimdir?|Fatih Sultan Mehmet|Yıldırım Bayezid|Kanuni Sultan Süleyman|Orhan Bey
+    Mısır’ı fetheden Osmanlı padişahı kimdir?|Yavuz Sultan Selim|Fatih Sultan Mehmet|II. Murad|Osman Bey
+    Mohaç Savaşı’nı kazanan padişah kimdir?|Kanuni Sultan Süleyman|Yavuz Sultan Selim|II. Bayezid|I. Murad
+    Osmanlı’da ilk matbaayı kuran kişi kimdir?|İbrahim Müteferrika|Mimar Sinan|Kâtip Çelebi|Piri Reis
+    Galata Kulesi’nden uçtuğu anlatılan kişi kimdir?|Hezârfen Ahmed Çelebi|Evliya Çelebi|Lagari Hasan Çelebi|Ali Kuşçu
+    Fatih’in İstanbul’a davet ettiği gök bilimci kimdir?|Ali Kuşçu|Mimar Sinan|Naima|Farabi
+    Osmanlı’da padişahların tuğrasını çeken görevliye ne denir?|Nişancı|Defterdar|Kazasker|Subaşı
+    Osmanlı’da maliyeden sorumlu görevli kimdir?|Defterdar|Nişancı|Şeyhülislam|Kaptanıderya
+    Osmanlı’da deniz kuvvetlerinin başındaki kişiye ne denir?|Kaptanıderya|Sadrazam|Beylerbeyi|Kadı
+    Osmanlı’da davalara bakan görevli kimdir?|Kadı|Subaşı|Nişancı|Yeniçeri ağası
+    Nizamiye Medreseleri’ni kurduran Selçuklu veziri kimdir?|Nizamülmülk|Sokullu Mehmet Paşa|Çandarlı Halil Paşa|Köprülü Mehmet Paşa
+    Kök Türk (Göktürk) Yazıtları bugün hangi ülkededir?|Moğolistan|Türkiye|İran|Macaristan
+    Sultanahmet Camii’ni yapan mimar kimdir?|Sedefkâr Mehmed Ağa|Mimar Sinan|Mimar Kemaleddin|Balyan Usta
+    Mimar Sinan’ın “kalfalık eserim” dediği cami hangisidir?|Süleymaniye Camii|Selimiye Camii|Şehzade Camii|Ayasofya
+    Mimar Sinan’ın “çıraklık eserim” dediği cami hangisidir?|Şehzade Camii|Süleymaniye Camii|Selimiye Camii|Ulu Cami
+    `));
+    EK('ataturk',Z(`
+    Mustafa Kemal’in “Atatürk” soyadı hangi yıl verildi?|1934|1923|1928|1938
+    Atatürk’ün gençlere seslendiği metin hangisidir?|Gençliğe Hitabe|Onuncu Yıl Nutku|Amasya Genelgesi|Misakımillî
+    Atatürk’ün Millî Mücadele’yi anlattığı eseri hangisidir?|Nutuk|Safahat|Çalıkuşu|Seyahatname
+    Mustafa Kemal Çanakkale’de hangi sözü söylemiştir?|“Ben size taarruzu emretmiyorum, ölmeyi emrediyorum.”|“Geldikleri gibi giderler.”|“Yurtta sulh, cihanda sulh.”|“Ne mutlu Türk’üm diyene.”
+    Mustafa Kemal, işgal donanmasını görünce İstanbul’da ne demiştir?|Geldikleri gibi giderler.|Ordular ilk hedefiniz Akdeniz’dir.|Hayatta en hakiki mürşit ilimdir.|Köylü milletin efendisidir.
+    Mustafa Kemal 19 Mayıs 1919’da Samsun’a hangi vapurla çıktı?|Bandırma|Yavuz|Nusret|Savarona
+    “Hayatta en hakiki mürşit …” sözünün devamı hangisidir?|ilimdir, fendir|paradır|kuvvettir|sanattır
+    Atatürk’ün Ankara’da kurduğu ve çiftçilere örnek olan yer hangisidir?|Atatürk Orman Çiftliği|Gülhane Parkı|Emirgan Korusu|Kültürpark
+    Atatürk çocuklara hangi bayramı armağan etmiştir?|23 Nisan|19 Mayıs|29 Ekim|30 Ağustos
+    Atatürk’e “Başöğretmen” unvanı hangi yıl verildi?|1928|1923|1934|1938
+    `));
+    EK('dunyatarih',Z(`
+    Parayı ilk kullanan uygarlık hangisidir?|Lidyalılar|Mısırlılar|Persler|Asurlular
+    Tarihte bilinen ilk yazılı antlaşma hangisidir?|Kadeş Antlaşması|Lozan Antlaşması|Versay Antlaşması|Zitvatorok Antlaşması
+    Kadeş Antlaşması hangi iki devlet arasında yapıldı?|Mısırlılar ve Hititler|Romalılar ve Persler|Lidyalılar ve Frigler|Yunanlar ve Truvalılar
+    Papirüsü yazı için kullanan uygarlık hangisidir?|Mısırlılar|Çinliler|Romalılar|Mayalar
+    Kâğıdı bulan uygarlık hangisidir?|Çinliler|Mısırlılar|Yunanlar|Araplar
+    Avrupa’da matbaayı geliştiren kişi kimdir?|Johannes Gutenberg|Leonardo da Vinci|Isaac Newton|Marco Polo
+    Berlin Duvarı hangi yıl yıkıldı?|1989|1945|1961|2001
+    Hindistan yolunu Ümit Burnu’ndan dolaşarak bulan denizci kimdir?|Vasco da Gama|Kristof Kolomb|Macellan|James Cook
+    Çin’e gezisini anlatan ünlü Venedikli gezgin kimdir?|Marco Polo|İbn Battuta|Kristof Kolomb|Amerigo Vespucci
+    Pompei kenti hangi yanardağın patlamasıyla yok oldu?|Vezüv|Etna|Fuji|Ağrı
+    Titanik hangi yıl battı?|1912|1898|1945|1969
+    `));
+    EK('edebiyat',Z(`
+    İstiklal Marşı’nın şairi kimdir?|Mehmet Âkif Ersoy|Namık Kemal|Ziya Gökalp|Tevfik Fikret
+    “Safahat” kimin eseridir?|Mehmet Âkif Ersoy|Yunus Emre|Orhan Veli Kanık|Cahit Sıtkı Tarancı
+    “Otuz Beş Yaş” şiirinin şairi kimdir?|Cahit Sıtkı Tarancı|Orhan Veli Kanık|Necip Fazıl Kısakürek|Nâzım Hikmet
+    “İstanbul’u dinliyorum, gözlerim kapalı” dizesi kime aittir?|Orhan Veli Kanık|Yahya Kemal Beyatlı|Mehmet Âkif Ersoy|Âşık Veysel
+    “Uzun ince bir yoldayım” türküsünün sahibi kimdir?|Âşık Veysel|Karacaoğlan|Neşet Ertaş|Köroğlu
+    “Sevelim, sevilelim; dünya kimseye kalmaz” sözü kime aittir?|Yunus Emre|Mevlâna|Hacı Bektaş Veli|Nasreddin Hoca
+    Nasreddin Hoca en çok hangi türle tanınır?|Fıkra|Destan|Roman|Tiyatro
+    La Fontaine en çok hangi türde eser vermiştir?|Fabl|Roman|Destan|Günlük
+    Bir kişinin hayatının başkası tarafından anlatıldığı tür hangisidir?|Biyografi|Otobiyografi|Günlük|Şiir
+    “Bir varmış bir yokmuş” hangi türün başlangıcıdır?|Masal|Makale|Haber|Anı
+    Şiirde alt alta gelen her bir satıra ne denir?|Dize|Paragraf|Başlık|Cümle
+    `));
+    EK('futbol',Z(`
+    Bir oyuncunun aynı maçta üç gol atmasına ne denir?|Hat-trick|Ofsayt|Asist|Korner
+    Gol pasına ne denir?|Asist|Faul|Taç|Frikik
+    Penaltı noktası kaleye kaç metre uzaklıktadır?|11|9|16|20
+    Türkiye 2002 Dünya Kupası’nı kaçıncı bitirdi?|Üçüncü|Birinci|Altıncı|Sonuncu
+    2018 Dünya Kupası’nı hangi ülke kazandı?|Fransa|Hırvatistan|Arjantin|Almanya
+    2002 Dünya Kupası’nda 11. saniyede gol atan Türk futbolcu kimdir?|Hakan Şükür|Hasan Şaş|İlhan Mansız|Arda Turan
+    “VAR” sistemi ne işe yarar?|Pozisyonları videodan incelemeye|Bilet satmaya|Topu şişirmeye|Seyirci saymaya
+    Hakemin düdüğüyle verilen kaleye en yakın ceza vuruşu hangisidir?|Penaltı|Korner|Taç|Aut
+    Kalecinin topu elle tutabildiği alan hangisidir?|Ceza sahası|Orta yuvarlak|Yedek kulübesi|Korner köşesi
+    `));
+    EK('spor',Z(`
+    Basketbolda çizginin gerisinden atılan uzak şut kaç sayıdır?|3|2|1|4
+    Voleybolda bir set (son set hariç) kaç sayıda biter?|25|15|21|30
+    Voleybolda beşinci set kaç sayıda biter?|15|25|21|10
+    Teniste 0 sayıya ne denir?|Love|Out|Set|Zero
+    Teniste 40-40 eşitliğe ne denir?|Deuce|Ace|Set|Match
+    Olimpiyatlarda üçüncüye hangi madalya verilir?|Bronz|Altın|Gümüş|Platin
+    Maratonun uzunluğu yaklaşık kaç kilometredir?|42|10|21|100
+    Türkiye’nin ata sporu hangisidir?|Yağlı güreş|Tenis|Golf|Beyzbol
+    “Cep Herkülü” lakaplı halterci kimdir?|Naim Süleymanoğlu|Halil Mutlu|Taha Akgül|Hamza Yerlikaya
+    Usain Bolt hangi sporda ünlüdür?|Atletizm (kısa mesafe koşusu)|Yüzme|Tenis|Boks
+    Michael Jordan hangi sporda ünlüdür?|Basketbol|Futbol|Tenis|Beyzbol
+    Bowlingde ilk atışta bütün labutları devirmeye ne denir?|Strike|Spare|Gol|Smaç
+    Judo hangi ülkede doğmuştur?|Japonya|Çin|Güney Kore|Tayland
+    Tekvando hangi ülkede doğmuştur?|Güney Kore|Japonya|Çin|Hindistan
+    `));
+    EK('oyunlar',Z(`
+    Minecraft’ta en sert (kırılamayan) blok hangisidir?|Katman kayası (Bedrock)|Obsidyen|Elmas blok|Taş
+    Minecraft’ta göz göze gelince saldıran uzun siyah yaratık hangisidir?|Enderman|Creeper|Örümcek|Köylü
+    Super Mario’nun mesleği nedir?|Tesisatçı|Aşçı|Polis|Doktor
+    Pac-Man’in rengi nedir?|Sarı|Mavi|Kırmızı|Yeşil
+    Tetris’te ne yapılır?|Düşen bloklar dizilir|Araba yarıştırılır|Çiftlik kurulur|Balık tutulur
+    Among Us’ta hain oyuncuya ne denir?|Impostor|Creeper|Boss|Noob
+    Araba ile futbol oynanan oyun hangisidir?|Rocket League|Tetris|Among Us|Minecraft
+    Oyuncuların kendi oyunlarını yapabildiği platform hangisidir?|Roblox|Tetris|Pac-Man|Sudoku
+    Switch konsolunu üreten şirket hangisidir?|Nintendo|Sony|Microsoft|Sega
+    Satrançta en değerli taş hangisidir?|Şah|Vezir|Kale|At
+    Satrançta “L” şeklinde hareket eden taş hangisidir?|At|Fil|Kale|Piyon
+    Satrançta yalnız çapraz giden taş hangisidir?|Fil|Kale|At|Şah
+    `));
+    EK('film',Z(`
+    “Buz Devri” filmindeki Sid hangi hayvandır?|Tembel hayvan|Mamut|Sincap|Kaplan
+    “Shrek” hangi renktir?|Yeşil|Mavi|Kırmızı|Mor
+    SüngerBob nerede yaşar?|Ananasın içinde|Ağaç evde|Şatoda|Mağarada
+    SüngerBob’un en yakın arkadaşı kimdir?|Patrick|Squidward|Plankton|Bay Yengeç
+    Şirinlerin düşmanı kimdir?|Gargamel|Tom|Joker|Voldemort
+    Tom ve Jerry’de Jerry hangi hayvandır?|Fare|Kedi|Köpek|Ördek
+    Pinokyo yalan söyleyince neyi uzar?|Burnu|Kulağı|Kolu|Saçı
+    Keloğlan masalları hangi kültüre aittir?|Türk|Japon|Fransız|Rus
+    “Rafadan Tayfa” hangi şehirde geçer?|İstanbul|Ankara|İzmir|Bursa
+    “Hababam Sınıfı”nın yazarı kimdir?|Rıfat Ilgaz|Yaşar Kemal|Aziz Nesin|Orhan Kemal
+    `));
+    EK('muzik',Z(`
+    Portede kaç çizgi vardır?|5|4|6|7
+    Tek kişinin çalıp söylemesine ne denir?|Solo|Koro|Orkestra|Düet
+    Kemanın yayıyla çalınan en büyük akrabası hangisidir?|Kontrbas|Flüt|Gitar|Davul
+    Hangisi vurmalı çalgıdır?|Darbuka|Keman|Flüt|Gitar
+    Hangisi üflemeli çalgıdır?|Zurna|Bağlama|Davul|Kanun
+    Hangisi yaylı çalgıdır?|Kemençe|Ney|Darbuka|Ut
+    Bağlamanın diğer adı nedir?|Saz|Ut|Ney|Def
+    Kemanın kaç teli vardır?|4|6|5|3
+    Müzikte sesin çok hafif çalınacağını gösteren terim hangisidir?|Piano (p)|Forte (f)|Allegro|Presto
+    “Türk Marşı”nın bestecisi kimdir?|Mozart|Beethoven|Chopin|Bach
+    “Arkadaşım Eşek” şarkısını söyleyen sanatçı kimdir?|Barış Manço|Cem Karaca|Neşet Ertaş|Zeki Müren
+    “Bozkırın Tezenesi” lakaplı sanatçı kimdir?|Neşet Ertaş|Âşık Veysel|Barış Manço|Zeki Müren
+    `));
+    EK('sanat',Z(`
+    Suyun üstünde boyalarla yapılan geleneksel sanat hangisidir?|Ebru|Hat|Tezhip|Çini
+    Güzel yazı yazma sanatına ne denir?|Hat|Ebru|Minyatür|Vitray
+    Kitap sayfalarını altınla süsleme sanatına ne denir?|Tezhip|Ebru|Mozaik|Kolaj
+    Renkli camlarla pencere süsleme sanatına ne denir?|Vitray|Minyatür|Heykel|Hat
+    Küçük taşlarla resim yapma sanatına ne denir?|Mozaik|Vitray|Ebru|Karikatür
+    Çini sanatıyla ünlü ilçemiz hangisidir?|İznik|Bodrum|Alanya|Şile
+    Duvara yaş sıva üstüne yapılan resme ne denir?|Fresk|Tuval|Hat|Ebru
+    “Guernica” tablosunun ressamı kimdir?|Pablo Picasso|Claude Monet|Van Gogh|Rembrandt
+    “Eriyen saatler” tablosunun ressamı kimdir?|Salvador Dalí|Picasso|Da Vinci|Monet
+    Hangisi sıcak renktir?|Turuncu|Mavi|Yeşil|Mor
+    Hacivat ve Karagöz hangi sanattandır?|Gölge oyunu|Opera|Bale|Sinema
+    Parmak ucunda yapılan sahne dansı hangisidir?|Bale|Halay|Zeybek|Horon
+    Sözlerinin çoğu şarkıyla söylenen sahne sanatı hangisidir?|Opera|Bale|Pandomim|Karagöz
+    Sözsüz, yalnız hareketlerle oynanan gösteriye ne denir?|Pandomim|Opera|Tiyatro|Meddah
+    `));
+    EK('dino',Z(`
+    “Dinozor” sözcüğü ne anlama gelir?|Korkunç kertenkele|Büyük kuş|Uçan yılan|Dev balık
+    T-rex’in açık adı nedir?|Tyrannosaurus rex|Triceratops rex|Tornadosaurus rex|Titan rex
+    Sırtında kemik levhalar olan dinozor hangisidir?|Stegosaurus|T-rex|Triceratops|Velociraptor
+    Uzun boynuyla ağaç tepelerinden beslenen dinozor hangisidir?|Brachiosaurus|Velociraptor|T-rex|Ankylosaurus
+    Kuyruğunda topuz gibi kemik olan zırhlı dinozor hangisidir?|Ankylosaurus|Diplodocus|Spinosaurus|Iguanodon
+    Pteranodon aslında nedir?|Uçan bir sürüngen|Bir dinozor türü|Bir kuş|Bir yarasa
+    Bugün yaşayan hangi canlılar dinozorların torunu sayılır?|Kuşlar|Yarasalar|Köpekler|Kurbağalar
+    Dinozorların yok olduğu dönem hangi dönemin sonudur?|Kretase|Jura|Triyas|Buzul Çağı
+    Sırtında yelken gibi yapısı olan dinozor hangisidir?|Spinosaurus|Triceratops|Ankylosaurus|Velociraptor
+    Etle beslenen dinozor hangisidir?|T-rex|Triceratops|Brachiosaurus|Stegosaurus
+    Otla beslenen dinozor hangisidir?|Triceratops|T-rex|Velociraptor|Allosaurus
+    Dinozorlarla insanlar aynı zamanda yaşadı mı?|Hayır, aralarında milyonlarca yıl var|Evet, birlikte yaşadılar|Yalnız Afrika’da yaşadılar|Yalnız Buzul Çağı’nda yaşadılar
+    `));
+    EK('doga',Z(`
+    Gök gürültüsü neden oluşur?|Şimşeğin havayı aniden ısıtması|Bulutların yere çarpması|Rüzgârın durması|Güneş’in batması
+    Şimşek ile yıldırımın farkı nedir?|Yıldırım yere düşer|Şimşek yere düşer|İkisi aynıdır|Yıldırım yalnız kışın olur
+    Yağmur miktarını ölçen araç hangisidir?|Plüviyometre|Anemometre|Sismograf|Dinamometre
+    Yer altındaki erimiş kayaya ne denir?|Magma|Lav|Kum|Kil
+    Deniz altındaki depremlerle oluşan dev dalgaya ne denir?|Tsunami|Gelgit|Hortum|Çığ
+    Denizlerin günlük alçalıp yükselmesine ne denir?|Gelgit|Tsunami|Akıntı|Girdap
+    Gelgite en çok hangi gök cismi neden olur?|Ay|Mars|Venüs|Jüpiter
+    Toprağın su ve rüzgârla taşınmasına ne denir?|Erozyon|Deprem|Buharlaşma|Yoğuşma
+    Erozyonu önlemenin en iyi yolu nedir?|Ağaç dikmek|Beton dökmek|Ağaç kesmek|Anız yakmak
+    Mağara tavanından sarkan oluşumlara ne denir?|Sarkıt|Dikit|Krater|Delta
+    Mağara tabanından yükselen oluşumlara ne denir?|Dikit|Sarkıt|Fay|Kanyon
+    Deprem en çok nerede olur?|Fay hatlarında|Ormanlarda|Göllerde|Çöllerde
+    Deprem sırasında yapılması gereken doğru hareket nedir?|Çök, kapan, tutun|Asansöre bin|Balkona çık|Merdivene koş
+    Kar taneleri genellikle kaç kolludur?|6|4|5|8
+    En kuzeydeki ışık gösterisi “aurora” Türkçede ne diye bilinir?|Kuzey ışıkları|Gökkuşağı|Yıldız kayması|Ay hâlesi
+    Sera etkisini artıran gaz hangisidir?|Karbondioksit|Oksijen|Azot|Helyum
+    Bizi zararlı güneş ışınlarından koruyan tabaka hangisidir?|Ozon tabakası|Magma|Yer kabuğu|Bulut tabakası
+    `));
+    EK('mucit',Z(`
+    Görme engelliler alfabesini geliştiren kişi kimdir?|Louis Braille|Samuel Morse|Alfred Nobel|Louis Pasteur
+    Dünya’nın Güneş çevresinde döndüğünü savunan gök bilimci kimdir?|Kopernik|Batlamyus|Aristo|Arşimet
+    “El-Kanun fi’t-Tıb” kitabının yazarı kimdir?|İbn Sina|Farabi|Harezmî|Biruni
+    Cebir biliminin kurucusu sayılan Müslüman bilgin kimdir?|Harezmî|İbn Sina|Cezeri|Ali Kuşçu
+    Robot biliminin öncüsü sayılan Müslüman bilgin kimdir?|Cezeri|Harezmî|Farabi|Uluğ Bey
+    2015 Nobel Kimya Ödülü’nü alan Türk bilim insanı kimdir?|Aziz Sancar|Cahit Arf|Oktay Sinanoğlu|Gazi Yaşargil
+    10 TL’lik banknotun arkasında resmi olan matematikçi kimdir?|Cahit Arf|Aziz Sancar|Mimar Kemaleddin|Aydın Sayılı
+    Beyin cerrahisinde çığır açan Türk doktor kimdir?|Gazi Yaşargil|Aziz Sancar|Cahit Arf|Hulusi Behçet
+    `));
+    EK('mitoloji',Z(`
+    Saçları yılan olan, bakanı taşa çeviren varlık kimdir?|Medusa|Pandora|Athena|Siren
+    Yarı insan yarı boğa olan yaratık hangisidir?|Minotor|Sentor|Pegasus|Kiklop
+    Topuğundan vurulan kahraman kimdir?|Akhilleus (Aşil)|Herakles|Hektor|Odysseus
+    Şahmeran’ın gövdesi hangi hayvana benzer?|Yılana|Ata|Kuşa|Balığa
+    `));
+    EK('okyanus',Z(`
+    Dünya yüzeyinin yaklaşık ne kadarı sularla kaplıdır?|Dörtte üçü|Yarısı|Dörtte biri|Onda biri
+    Karadeniz’i Marmara Denizi’ne bağlayan boğaz hangisidir?|İstanbul Boğazı|Çanakkale Boğazı|Cebelitarık Boğazı|Hürmüz Boğazı
+    Ege Denizi’ni Marmara Denizi’ne bağlayan boğaz hangisidir?|Çanakkale Boğazı|İstanbul Boğazı|Bering Boğazı|Süveyş Kanalı
+    Tamamı Türkiye sınırları içinde olan iç deniz hangisidir?|Marmara Denizi|Karadeniz|Ege Denizi|Akdeniz
+    Akdeniz ile Kızıldeniz’i birleştiren kanal hangisidir?|Süveyş Kanalı|Panama Kanalı|Korint Kanalı|İstanbul Boğazı
+    Atlas Okyanusu ile Büyük Okyanus’u birleştiren kanal hangisidir?|Panama Kanalı|Süveyş Kanalı|Korint Kanalı|Kiel Kanalı
+    Çok tuzlu olduğu için insanın batmadan yüzdüğü göl hangisidir?|Lut Gölü (Ölü Deniz)|Van Gölü|Hazar Gölü|Baykal Gölü
+    Dünyanın en derin gölü hangisidir?|Baykal Gölü|Van Gölü|Victoria Gölü|Tuz Gölü
+    Dünyanın en büyük mercan resifi hangi ülkenin kıyısındadır?|Avustralya|Türkiye|Kanada|Fransa
+    Avrupa ile Afrika’yı ayıran boğaz hangisidir?|Cebelitarık Boğazı|Bering Boğazı|Çanakkale Boğazı|Hürmüz Boğazı
+    Türkiye’nin kuzeyindeki deniz hangisidir?|Karadeniz|Akdeniz|Ege Denizi|Marmara Denizi
+    Dört yanı sularla çevrili kara parçasına ne denir?|Ada|Yarımada|Koy|Vadi
+    Üç yanı sularla çevrili kara parçasına ne denir?|Yarımada|Ada|Delta|Körfez
+    `));
+    EK('ulkeler',Z(`
+    Flamenko hangi ülkenin dansıdır?|İspanya|Brezilya|Hindistan|Polonya
+    Kilt (etek) giyen erkekleriyle tanınan ülke hangisidir?|İskoçya|İtalya|Yunanistan|Macaristan
+    Matruşka bebekleri hangi ülkenin simgesidir?|Rusya|Japonya|Fransa|Mısır
+    Kimono hangi ülkenin geleneksel giysisidir?|Japonya|Çin|Hindistan|Tayland
+    Sari hangi ülkenin geleneksel giysisidir?|Hindistan|Japonya|Meksika|Almanya
+    Yüzölçümü en küçük ülke hangisidir?|Vatikan|Monako|Malta|Lüksemburg
+    Kenya ve Tanzanya hangi hayvan gezileriyle ünlüdür?|Safari|Rodeo|At yarışı|Boğa güreşi
+    Azerbaycan ile Türkiye için söylenen ünlü söz hangisidir?|“Bir millet, iki devlet”|“Ya istiklal ya ölüm”|“Güneş batmayan ülke”|“Barış pınarı”
+    Büyük Britanya’nın ünlü saat kulesi hangisidir?|Big Ben|Eyfel|Pisa|Galata
+    `));
+    YENI('tasit','Taşıtlar ve Ulaşım','#0ea5e9','Bilim',Z(`
+    Rayların üzerinde giden taşıt hangisidir?|Tren|Otobüs|Gemi|Uçak
+    Denizin altında gidebilen araç hangisidir?|Denizaltı|Feribot|Yelkenli|Vapur
+    Olduğu yerden dikey kalkabilen hava aracı hangisidir?|Helikopter|Yolcu uçağı|Planör|Balon
+    Pervanesi ve motoru olmayan, süzülerek uçan araç hangisidir?|Planör|Jet|Helikopter|Roket
+    Sıcak hava balonu nasıl yükselir?|Isınan hava hafiflediği için|Kanat çırptığı için|Rüzgâr ittiği için|Motoru olduğu için
+    Türkiye’de saatte 250 km’ye çıkan trenin kısa adı nedir?|YHT|TIR|SUV|İHA
+    İnsansız hava aracının kısa adı nedir?|İHA|YHT|GPS|TIR
+    Uçağı kullanan kişiye ne denir?|Pilot|Kondüktör|Makinist|Şoför
+    Treni kullanan kişiye ne denir?|Makinist|Pilot|Kaptan|Hostes
+    Gemiyi yöneten kişiye ne denir?|Kaptan|Pilot|Makinist|Şoför
+    Uçakların inip kalktığı uzun yola ne denir?|Pist|Peron|İskele|Ray
+    Trenlere binilen yere ne denir?|Peron|Pist|İskele|Hangar
+    Vapurlara binilen yere ne denir?|İskele|Peron|Pist|Garaj
+    Uçakların saklandığı büyük yapıya ne denir?|Hangar|Garaj|Ahır|Depo
+    Dünyanın en hızlı kara hayvanından hızlı giden taşıt hangisidir?|Hızlı tren|Fayton|Kaykay|At arabası
+    İlk seri üretim otomobiliyle ünlü sanayici kimdir?|Henry Ford|Thomas Edison|Alfred Nobel|James Watt
+    Elektrikli araçlar enerjiyi nerede depolar?|Bataryada|Depoda benzin olarak|Tekerlekte|Egzozda
+    Uçaklarda uçuş bilgilerini kaydeden cihaza ne denir?|Kara kutu|Mavi kutu|Radar|Pusula
+    Kara kutu aslında ne renktir?|Turuncu|Siyah|Beyaz|Yeşil
+    Gemilerin yolunu ışıkla gösteren kule hangisidir?|Deniz feneri|Galata Kulesi|Radyo kulesi|Saat kulesi
+    Bisiklete binerken başımıza ne takmalıyız?|Kask|Şapka|Bere|Kulaklık
+    Arabada güvenlik için ne takılır?|Emniyet kemeri|Kravat|Gözlük|Eldiven
+    Kırmızı ışıkta araçlar ne yapar?|Durur|Hızlanır|Geçer|Korna çalar
+    Sarı ışık ne anlama gelir?|Hazırlan / dikkat|Geç|Hızlan|Park et
+    Yayalar karşıya nereden geçmelidir?|Yaya geçidinden|Araçların arasından|Otoyoldan|Viraj başından
+    Üçgen, kırmızı kenarlı trafik levhaları genellikle ne bildirir?|Tehlike uyarısı|Park yeri|Hastane|Hız sınırının bittiği
+    Sekizgen kırmızı levhada ne yazar?|DUR|GEÇ|PARK|YAVAŞ
+    Üzerinde “H” harfi olan mavi levha neyi gösterir?|Hastaneyi|Havuzu|Hızlı yolu|Hangarı
+    Dünyanın en yoğun havalimanlarından İstanbul Havalimanı hangi yakadadır?|Avrupa|Asya|Adalar|Anadolu’nun güneyi
+    İstanbul’da denizin altından geçen demir yolu tüneli hangisidir?|Marmaray|Eurotunnel|Bolu Tüneli|Ovit Tüneli
+    İngiltere ile Fransa’yı denizin altından bağlayan tünel hangisidir?|Manş Tüneli|Marmaray|Ovit Tüneli|Seikan Tüneli
+    2022’de Çanakkale Boğazı’na açılan köprü hangisidir?|1915 Çanakkale Köprüsü|Osmangazi Köprüsü|Galata Köprüsü|Boğaziçi Köprüsü
+    İstanbul Boğazı’ndaki ilk asma köprü hangi yıl açıldı?|1973|1923|1988|2016
+    Motorlu taşıtların arkasından çıkan dumanın geldiği yer hangisidir?|Egzoz|Radyatör|Direksiyon|Far
+    Araçlarda yön vermeye yarayan parça hangisidir?|Direksiyon|Fren|Vites|Ayna
+    Araçları durdurmaya yarayan parça hangisidir?|Fren|Gaz|Far|Korna
+    Karanlıkta yolu aydınlatan araç parçası hangisidir?|Far|Silecek|Ayna|Jant
+    Yağmurda camı temizleyen parça hangisidir?|Silecek|Far|Korna|Jant
+    Atların çektiği yolcu arabasına ne denir?|Fayton|Tramvay|Kamyon|Metro
+    Karda köpeklerin çektiği araca ne denir?|Kızak|Fayton|Kano|Kayık
+    Uzaya astronot taşıyan araca ne denir?|Uzay aracı|Planör|Zeplin|Denizaltı
+    En çevreci ulaşım biçimi hangisidir?|Bisiklet ve yürüyüş|Uçak|Kamyon|Motosiklet
+    `));
+    YENI('bitki','Bitkiler ve Ormanlar','#22c55e','Bilim',Z(`
+    Bitkinin topraktan su alan bölümü hangisidir?|Kök|Yaprak|Çiçek|Meyve
+    Bitkide fotosentezin en çok yapıldığı bölüm hangisidir?|Yaprak|Kök|Tohum|Dikenler
+    Su ve mineralleri yapraklara taşıyan bölüm hangisidir?|Gövde|Çiçek|Tohum|Meyve
+    Yaprağa yeşil rengini veren madde hangisidir?|Klorofil|Melanin|Hemoglobin|Keratin
+    Tohumun uygun koşulda filizlenmesine ne denir?|Çimlenme|Tozlaşma|Budama|Hasat
+    Çiçek tozunun taşınmasına ne denir?|Tozlaşma|Çimlenme|Terleme|Solunum
+    Tozlaşmada en çok hangi hayvan yardım eder?|Arı|Kedi|Balık|Solucan
+    Tohumun çimlenmesi için hangisi gerekli değildir?|Müzik|Su|Hava|Uygun sıcaklık
+    Kışın yaprağını dökmeyen ağaç hangisidir?|Çam|Kavak|Çınar|Söğüt
+    Meyvesi palamut olan ağaç hangisidir?|Meşe|Çam|Kavak|Zeytin
+    Kozalağı olan ağaç hangisidir?|Çam|Elma|Kavak|İncir
+    Zeytin ağaçları en çok hangi iklimde yetişir?|Akdeniz iklimi|Kutup iklimi|Karasal iklim|Çöl iklimi
+    Çay Türkiye’de en çok nerede yetişir?|Rize|Konya|Adana|Ankara
+    Fındık Türkiye’de en çok hangi bölgede yetişir?|Karadeniz|İç Anadolu|Güneydoğu Anadolu|Akdeniz
+    Pamuk en çok hangi bölgelerimizde yetişir?|Ege ve Güneydoğu Anadolu|Karadeniz ve Marmara|Doğu Anadolu ve Karadeniz|Marmara ve İç Anadolu
+    Gülleriyle ünlü ilimiz hangisidir?|Isparta|Zonguldak|Kars|Sinop
+    Lalenin Avrupa’ya hangi ülkeden götürüldüğü bilinir?|Osmanlı Devleti|Japonya|Meksika|Kanada
+    Bugün lale bahçeleriyle ünlü Avrupa ülkesi hangisidir?|Hollanda|İspanya|Norveç|Polonya
+    Kaktüsün dikenleri aslında nedir?|Değişmiş yaprak|Kök|Tohum|Çiçek
+    Kaktüs suyu nerede depolar?|Gövdesinde|Dikeninde|Çiçeğinde|Tohumunda
+    Böcek yiyen bitki hangisidir?|Sinekkapan|Papatya|Lale|Nane
+    Dünyanın en uzun ağacı hangi türdendir?|Sahil sekoyası|Zeytin|Elma|Söğüt
+    Ağacın yaşı kesilince neye bakılarak anlaşılır?|Halka sayısına|Yaprak rengine|Kök boyuna|Meyve sayısına
+    Patates bitkinin hangi bölümüdür?|Yumru gövde|Kök|Meyve|Yaprak
+    Havuç bitkinin hangi bölümüdür?|Kök|Gövde|Çiçek|Tohum
+    Ispanağın hangi bölümü yenir?|Yaprağı|Kökü|Tohumu|Çiçeği
+    Karnabaharın hangi bölümü yenir?|Çiçeği|Kökü|Tohumu|Kabuğu
+    Buğdayın hangi bölümünden un yapılır?|Tanesinden|Kökünden|Yaprağından|Sapından
+    Kâğıt en çok neyden yapılır?|Ağaçtan|Kumdan|Topraktan|Taştan
+    Mantar bir bitki midir?|Hayır, ayrı bir canlı grubudur|Evet, çiçekli bitkidir|Evet, ağaçtır|Evet, yosundur
+    Çiçeği güneşi takip ettiği için bu adı alan bitki hangisidir?|Ayçiçeği|Papatya|Menekşe|Karanfil
+    Nane, kekik ve lavanta hangi özellikleriyle bilinir?|Kokularıyla|Dikenleriyle|Zehirleriyle|Kozalaklarıyla
+    Bitkiler gündüz ürettikleri hangi gazla havayı zenginleştirir?|Oksijen|Azot|Helyum|Metan
+    “Dünyanın akciğerleri” denen yağmur ormanı hangisidir?|Amazon|Belgrad|Kazdağı|Kara Orman
+    Orman yangını görünce hangi numara aranır?|112|182|444|118
+    Ormanda ne yapmamalıyız?|Ateş yakmak|Yürümek|Fotoğraf çekmek|Kuş dinlemek
+    Ağaç dikmenin en iyi zamanı hangisidir?|Sonbahar ve ilkbahar başı|Yazın öğle vakti|Kavurucu temmuz|Fark etmez
+    Sığla ağacı Türkiye’de en çok hangi ilimizde bulunur?|Muğla|Ankara|Erzurum|Edirne
+    Kestane, üzüm ve incir hangi mevsimle ilişkilidir?|Sonbahar|Kış ortası|İlkbahar başı|Yaz başı
+    Çiçeğin renkli bölümüne ne denir?|Taç yaprak|Kök|Gövde|Tohum
+    `));
+    YENI('cevre','Çevre ve Geri Dönüşüm','#16a34a','Bilim',Z(`
+    Kullanılmış maddelerin yeniden kullanılır hâle getirilmesine ne denir?|Geri dönüşüm|İsraf|Tüketim|Erozyon
+    Geri dönüşümde kâğıtlar hangi renk kutuya atılır?|Mavi|Kırmızı|Siyah|Mor
+    Geri dönüşümde camlar hangi renk kutuya atılır?|Yeşil|Mavi|Mor|Pembe
+    Geri dönüşümde plastikler hangi renk kutuya atılır?|Sarı|Mavi|Yeşil|Siyah
+    Biten piller nereye atılmalıdır?|Atık pil kutusuna|Çöpe|Toprağa|Lavaboya
+    Atık yağ lavaboya dökülürse ne olur?|Suyu çok kirletir|Suyu temizler|Hiçbir şey olmaz|Balıkları besler
+    Doğada en uzun sürede yok olan madde hangisidir?|Cam|Muz kabuğu|Kâğıt|Elma
+    Doğada en kısa sürede yok olan hangisidir?|Muz kabuğu|Plastik şişe|Cam şişe|Teneke kutu
+    Türkiye’de başlatılan ünlü atık projesinin adı nedir?|Sıfır Atık|Mavi Bayrak|Yeşil Ay|Kızılay
+    Temiz plajlara verilen ödül hangisidir?|Mavi Bayrak|Altın Portakal|Sıfır Atık|Nobel
+    TEMA Vakfı en çok neyle mücadele eder?|Erozyonla|Trafikle|Gürültüyle|Grip hastalığıyla
+    Dünya Çevre Günü hangi tarihtedir?|5 Haziran|29 Ekim|1 Ocak|14 Şubat
+    Dünya Su Günü hangi tarihtedir?|22 Mart|5 Haziran|10 Kasım|1 Mayıs
+    Diş fırçalarken su tasarrufu için ne yapmalıyız?|Musluğu kapatmak|Musluğu sonuna kadar açmak|Suyu ısıtmak|Lavaboyu doldurmak
+    Elektrik tasarrufu için ne yapmalıyız?|Boş odanın ışığını kapatmak|Televizyonu açık bırakmak|Buzdolabını açık tutmak|Lambaları gündüz yakmak
+    Hangi ampul daha az enerji harcar?|LED ampul|Akkor ampul|Halojen projektör|Mum
+    Yenilenemez enerji kaynağı hangisidir?|Kömür|Güneş|Rüzgâr|Su
+    Fosil yakıt hangisidir?|Petrol|Rüzgâr|Güneş ışığı|Jeotermal
+    Yer altındaki sıcak sudan elde edilen enerji hangisidir?|Jeotermal enerji|Rüzgâr enerjisi|Nükleer enerji|Dalga enerjisi
+    Güneş enerjisini elektriğe çeviren araç hangisidir?|Güneş paneli|Rüzgâr gülü|Baraj|Kömür sobası
+    Küresel ısınmanın en önemli nedeni nedir?|Sera gazlarının artması|Ay’ın yaklaşması|Ağaç dikilmesi|Yağmur yağması
+    Küresel ısınma sonucunda ne olur?|Buzullar erir|Denizler donar|Kışlar uzar|Ay küçülür
+    Kısa mesafeye giderken en çevreci seçim hangisidir?|Yürümek|Araba|Taksi|Motosiklet
+    Alışverişte naylon poşet yerine ne kullanılmalıdır?|Bez çanta|Daha büyük poşet|Köpük kutu|Folyo
+    Mutfak artıklarından elde edilen gübreye ne denir?|Kompost|Beton|Asfalt|Plastik
+    Bir türün dünyadan tamamen yok olmasına ne denir?|Neslin tükenmesi|Göç|Kış uykusu|Çoğalma
+    Hayvanların korunduğu özel doğal alanlara ne denir?|Millî park|Lunapark|Otopark|Stadyum
+    Türkiye’nin ilk millî parkı hangisidir?|Yozgat Çamlığı|Kaçkar Dağları|Olimpos|Göreme
+    Asit yağmurlarının nedeni nedir?|Havadaki zararlı gazlar|Limon ağaçları|Deniz tuzu|Kar taneleri
+    Gürültü kirliliği en çok hangi organımıza zarar verir?|Kulağa|Buruna|Dile|Tırnağa
+    Işık kirliliği neyi zorlaştırır?|Yıldızları görmeyi|Müzik dinlemeyi|Yürümeyi|Yemek yemeyi
+    Bir kâğıdın iki yüzünü kullanmak neyi azaltır?|Ağaç kesilmesini|Su içmeyi|Kitap okumayı|Uyku saatini
+    Denizlere en çok zarar veren atık hangisidir?|Plastik|Yosun|Kum|Deniz kabuğu
+    Deniz kaplumbağaları naylon poşeti neyle karıştırabilir?|Denizanasıyla|Taşla|Kumla|Gemiyle
+    Ekmek israfını önlemek için ne yapılabilir?|Bayat ekmek değerlendirilir|Fazla ekmek alınır|Ekmek çöpe atılır|Ekmek yakılır
+    Yağmur suyunu biriktirmek ne işe yarar?|Bahçe sulamaya|Araba yakıtı yapmaya|Elektrik tüketmeye|Havayı kirletmeye
+    Doğaya atılan çöp için ne yapmalıyız?|Toplayıp çöp kutusuna atmalıyız|Üstünü örtmeliyiz|Yakmalıyız|Denize atmalıyız
+    Binalarda ısı yalıtımı ne sağlar?|Enerji tasarrufu|Daha çok yakıt tüketimi|Gürültü artışı|Hava kirliliği
+    Elektronik atık hangisidir?|Bozuk telefon|Elma çöpü|Eski gazete|Cam kavanoz
+    Camın ham maddesi nedir?|Kum|Kömür|Ağaç|Petrol
+    Plastiğin ham maddesi nedir?|Petrol|Kum|Ağaç|Pamuk
+    `));
+    YENI('saglik','Sağlık ve İlk Yardım','#ef4444','Bilim',Z(`
+    Acil sağlık durumunda hangi numara aranır?|112|182|118|100
+    Hastaneden randevu almak için hangi numara aranır?|182|112|155|110
+    Dişlerimizi günde en az kaç kez fırçalamalıyız?|2|0|10|20
+    Diş hekimine ne sıklıkla gitmeliyiz?|6 ayda bir|10 yılda bir|Her gün|Hiç gitmemeliyiz
+    Ellerimizi en az kaç saniye yıkamalıyız?|20|2|5|1
+    Hapşırırken ağzımızı neyle kapatmalıyız?|Mendille ya da dirsek içiyle|Avucumuzla|Defterle|Hiçbir şeyle
+    Burnu kanayan biri başını nasıl tutmalıdır?|Hafif öne eğmeli|Geriye atmalı|Yan yatmalı|Ters durmalı
+    Hafif yanıkta ilk ne yapılmalıdır?|Soğuk (akan) suya tutmak|Diş macunu sürmek|Yoğurt sürmek|Bandajla sıkmak
+    Kesikte ilk ne yapılmalıdır?|Temiz bezle bastırmak|Toprak sürmek|Yarayı açık denize sokmak|Tuz dökmek
+    Kırık şüphesi olan kolu ne yapmalıyız?|Hareket ettirmeden sabitlemek|Çekip düzeltmek|Masaj yapmak|Sallamak
+    Arı sokmasında iğne nasıl çıkarılmalıdır?|Kazıyarak|Emerek|Bırakarak|Isıtarak
+    Güneş çarpmasını önlemek için ne yapmalıyız?|Şapka takıp su içmek|Öğlen güneşte koşmak|Kalın giyinmek|Hiç su içmemek
+    Kahvaltı neden önemlidir?|Güne enerjiyle başlatır|Uyutur|Boyu kısaltır|Dişleri çürütür
+    Kemikler için en yararlı içecek hangisidir?|Süt|Gazlı içecek|Enerji içeceği|Çay
+    C vitamini eksikliğinde görülen hastalık hangisidir?|Skorbüt|Grip|Kızamık|Miyop
+    A vitamini en çok hangi organımıza iyi gelir?|Göz|Tırnak|Dil|Topuk
+    Havuç hangi vitamin bakımından zengindir?|A vitamini|D vitamini|K vitamini|B12 vitamini
+    Protein en çok hangisinde bulunur?|Yumurta|Şeker|Pirinç|Marul
+    Hızlı enerji veren besin grubu hangisidir?|Karbonhidratlar|Vitaminler|Mineraller|Su
+    Vücudumuzun en çok ihtiyaç duyduğu sıvı hangisidir?|Su|Kola|Kahve|Meyve suyu
+    Yeterli su içip içmediğimizi en iyi ne gösterir?|İdrarın açık renkli olması|Saç rengi|Boyumuz|Ayak numarası
+    Çok fazla şeker yemek neye yol açabilir?|Diş çürüğü ve kiloya|Boy uzamasına|Daha iyi görmeye|Kemik güçlenmesine
+    Sigara en çok hangi organa zarar verir?|Akciğer|Kulak|Tırnak|Saç
+    Sigara ve alkolle mücadele eden kurum hangisidir?|Yeşilay|Kızılay|TEMA|AFAD
+    Kan bağışı alan kurum hangisidir?|Kızılay|Yeşilay|TEMA|TDK
+    Afetlerde görev yapan devlet kurumu hangisidir?|AFAD|TDK|TÜBİTAK|TRT
+    Deprem çantasında hangisi bulunmalıdır?|Su ve el feneri|Bilgisayar|Top|Saksı
+    Aşılar ne işe yarar?|Hastalıklardan korur|Boyu uzatır|Saçı uzatır|Uykuyu kaçırır
+    Antibiyotikler neye karşı etkilidir?|Bakterilere|Virüslere|Alerjiye|Kırıklara
+    Grip hangi mikrobun neden olduğu bir hastalıktır?|Virüs|Mantar|Bakteri|Parazit
+    Normal vücut ısısının çok üstüne çıkmasına ne denir?|Ateş|Tansiyon|Nabız|Alerji
+    Ateşi ölçen araç hangisidir?|Termometre|Stetoskop|Tansiyon aleti|Terazi
+    Damardaki kan basıncına ne denir?|Tansiyon|Nabız|Ateş|Refleks
+    Gözlük en çok hangi sorun için takılır?|Görme kusuru|Diş ağrısı|Duyma kaybı|Baş dönmesi
+    Bir yiyeceğin vücutta kaşıntı yapmasına ne denir?|Alerji|Ateş|Kırık|Refleks
+    Ekrana bakarken gözleri dinlendirmek için ne yapılır?|Ara sıra uzağa bakılır|Ekrana yaklaşılır|Işık kapatılır|Göz ovuşturulur
+    Ağır çanta tek omuzda taşınırsa ne olur?|Omurga zarar görebilir|Boy uzar|Kaslar dinlenir|Hiçbir şey olmaz
+    Yemekten hemen sonra yüzmek neden önerilmez?|Kramp ve rahatsızlık yapabilir|Su kirlenir|Saç dökülür|Boy kısalır
+    Zehirlenmelerde aranan danışma numarası hangisidir?|114|155|110|182
+    Spor yapmadan önce ne yapılmalıdır?|Isınma hareketleri|Uyumak|Çok yemek|Soğuk duş
+    Bilinci kapalı ama nefes alan kişi nasıl yatırılır?|Yan (koma pozisyonu)|Yüzüstü|Baş aşağı|Oturarak
+    `));
+    {const S=[['Paris','Fransa'],['Londra','İngiltere'],['New York','ABD'],['Los Angeles','ABD'],['Barselona','İspanya'],['Milano','İtalya'],['Venedik','İtalya'],['Napoli','İtalya'],['Münih','Almanya'],['Hamburg','Almanya'],['Frankfurt','Almanya'],['Köln','Almanya'],['Marsilya','Fransa'],['Lyon','Fransa'],['Manchester','İngiltere'],['Liverpool','İngiltere'],['Rotterdam','Hollanda'],['Cenevre','İsviçre'],['Zürih','İsviçre'],['Salzburg','Avusturya'],['Krakov','Polonya'],['St. Petersburg','Rusya'],['Kazan','Rusya'],['Selanik','Yunanistan'],['Filibe (Plovdiv)','Bulgaristan'],['Köstence','Romanya'],['Batum','Gürcistan'],['Gence','Azerbaycan'],['Tebriz','İran'],['İsfahan','İran'],['Kerkük','Irak'],['Musul','Irak'],['Halep','Suriye'],['Cidde','Suudi Arabistan'],['Medine','Suudi Arabistan'],['Dubai','Birleşik Arap Emirlikleri'],['İskenderiye','Mısır'],['Kazablanka','Fas'],['Marakeş','Fas'],['Cape Town','Güney Afrika'],['Lagos','Nijerya'],['Mumbai','Hindistan'],['Kalküta','Hindistan'],['Karaçi','Pakistan'],['Lahor','Pakistan'],['Semerkant','Özbekistan'],['Buhara','Özbekistan'],['Almatı','Kazakistan'],['Oş','Kırgızistan'],['Şanghay','Çin'],['Hong Kong','Çin'],['Osaka','Japonya'],['Kyoto','Japonya'],['Hiroşima','Japonya'],['Busan','Güney Kore'],['Sydney','Avustralya'],['Melbourne','Avustralya'],['Toronto','Kanada'],['Vancouver','Kanada'],['Montreal','Kanada'],['Rio de Janeiro','Brezilya'],['São Paulo','Brezilya'],['Cancún','Meksika'],['Las Vegas','ABD'],['Chicago','ABD'],['Miami','ABD'],['Porto','Portekiz'],['Sevilla','İspanya'],['Valencia','İspanya'],['Göteborg','İsveç'],['Anvers','Belçika'],['Odesa','Ukrayna'],['Lviv','Ukrayna'],['Mostar','Bosna-Hersek'],['Split','Hırvatistan']];
+    URET('sehir','Bu Şehir Hangi Ülkede?','#6366f1','Dünya',()=>{const U=uniq(S.map(x=>x[1]));return S.map(([s,u])=>[s+' hangi ülkededir?',u,...pick(U,3,u)])});}
+
     /* grup sırası */
     const SIRA=['Dünya','Türkiye','Bilim','Tarih','Dil','Matematik','Zekâ','Spor','Eğlence','Sanat'];
     K.sort((a,b)=>{const x=SIRA.indexOf(a.grup),y=SIRA.indexOf(b.grup);return (x<0?99:x)-(y<0?99:y)});
